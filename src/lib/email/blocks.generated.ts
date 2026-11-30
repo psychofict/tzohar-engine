@@ -10,7 +10,7 @@
 //   colours: platform/accounts-hub/integration-kit/theme/tokens.json
 //   sync:   infra/scripts/sync-email-kit.py
 //   check:  infra/scripts/sync-email-kit.py --check
-//   sha256: 853ad91351978f50
+//   sha256: 521aae1f7883c7e9
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -74,7 +74,7 @@ export const IDENTITIES: Record<IdentityKey, { name: string; accent: string; acc
   accounts: { name: "Ebenworks Accounts", accent: "#fc5f00", accentText: "#b23700", site: "accounts.ebenworks.co" },
   imali: { name: "Imali AI", accent: "#00a651", accentText: "#008842", site: "imaliai.co.za" },
   chingu: { name: "Chingu Care AI", accent: "#c4613a", accentText: "#b85b37", site: "chingu-ai.ebenworks.co" },
-  phila: { name: "Phila Health Ecosystem", accent: "#2f8f5b", accentText: "#2c8656", site: "phila-health.ebenworks.co" },
+  phila: { name: "Phila Health Ecosystem", accent: "#0b6b47", accentText: "#0b6b47", site: "phila-health.ebenworks.co" },
   bidwright: { name: "BidWright Tender AI", accent: "#2563eb", accentText: "#2563eb", site: "bidwright-ai.ebenworks.co" },
   izwi: { name: "Izwi Music OS", accent: "#c2873b", accentText: "#9b6c2f", site: "izwi-os.ebenworks.co" },
   tzohar: { name: "Tzohar Sites", accent: "#7c5cff", accentText: "#7655ff", site: "tzohar-sites.ebenworks.co" },
@@ -671,8 +671,8 @@ export const EDITIONS: Record<EditionKey, Edition> = {
     tint: "#e8f7ee", rule: "#b9c9bf", dashed: true, head: "dashed", radius: 0, border: "", top: "bar", face: "sans", btnRadius: 12, btnFull: true },
   letter: { page: "#f2f1ef", sheet: "#fffdfa", accent: "#c4613a", text: "#a55131", fill: "#a55131", fillType: "#ffffff",
     tint: "#fde3d6", rule: "#ecd9cc", dashed: false, head: "soft", radius: 18, border: "1px solid #efe2d8", top: "none", face: "serif", btnRadius: 14, btnFull: true },
-  chart: { page: "#eef2f1", sheet: "#ffffff", accent: "#2f8f5b", text: "#28794e", fill: "#28794e", fillType: "#ffffff",
-    tint: "#eaf5ef", rule: "#e6e1d9", dashed: false, head: "accent2", radius: 4, border: "1px solid #dde6e2", top: "none", face: "sans", btnRadius: 8, btnFull: false },
+  chart: { page: "#eef2f1", sheet: "#ffffff", accent: "#0b6b47", text: "#0b6b47", fill: "#0b6b47", fillType: "#ffffff",
+    tint: "#e6f0eb", rule: "#e6e1d9", dashed: false, head: "accent2", radius: 4, border: "1px solid #dde6e2", top: "none", face: "sans", btnRadius: 8, btnFull: false },
   dossier: { page: "#eef1f6", sheet: "#ffffff", accent: "#2563eb", text: "#1f55cc", fill: "#2563eb", fillType: "#ffffff",
     tint: "#edf3ff", rule: "#e3e8f2", dashed: false, head: "accent2", radius: 12, border: "1px solid #d9e1ef", top: "tab", face: "sans", btnRadius: 8, btnFull: false },
   liner: { page: "#f1f0ee", sheet: "#fffdfb", accent: "#c2873b", text: "#8f622a", fill: "#c2873b", fillType: "#17140f",
