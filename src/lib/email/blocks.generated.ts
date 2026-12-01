@@ -10,7 +10,7 @@
 //   colours: platform/accounts-hub/integration-kit/theme/tokens.json
 //   sync:   infra/scripts/sync-email-kit.py
 //   check:  infra/scripts/sync-email-kit.py --check
-//   sha256: 74564de29cc9b18c
+//   sha256: 03b2395bebfba6f2
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -398,6 +398,7 @@ export const MAIL_PICTURES = {
   "azdates-icon": { file: "m/azdates-icon-f1177ba85edc.png", width: 192, height: 192, alt: "A–Z Dates app icon", altKo: "A–Z Dates 앱 아이콘" },
   "bidwright-lockup": { file: "m/bidwright-lockup-7031f90c18f0.png", width: 520, height: 136, alt: "BidWright Tender AI", altKo: "" },
   "chingu-logo": { file: "m/chingu-logo-5cd05deb2279.png", width: 192, height: 192, alt: "Chingu Care AI logo", altKo: "친구케어 AI 로고" },
+  "diaspry-stamp": { file: "m/diaspry-stamp-39325dce3cb9.png", width: 562, height: 140, alt: "An Ebenworks and Statotech product", altKo: "Ebenworks와 Statotech의 제품" },
   "ebenworks-email-strip": { file: "m/ebenworks-email-strip-f057c713d56d.png", width: 680, height: 152, alt: "Ebenworks. AI for the people who run the world.", altKo: "" },
   "ebenworks-joint-stamp": { file: "m/ebenworks-joint-stamp-553c2df73827.png", width: 556, height: 140, alt: "A joint product of Ebenworks and Statotech Systems", altKo: "Ebenworks와 Statotech Systems의 공동 제품" },
   "ebenworks-lockup": { file: "m/ebenworks-lockup-d5640b439e5a.png", width: 900, height: 121, alt: "Ebenworks", altKo: "" },
@@ -440,11 +441,14 @@ export const STAMPS = {
     alt: "An Ebenworks product", ko: "Ebenworks의 제품" },
   joint: { src: mailPictureUrl("ebenworks-joint-stamp"), width: 278, height: 70,
     alt: "A joint product of Ebenworks and Statotech Systems", ko: "Ebenworks와 Statotech Systems의 공동 제품" },
+  // Diaspry Community OS: the language standard's own stamp (Eben's yes, 1 Dec 2026, EBE-17003).
+  diaspry: { src: mailPictureUrl("diaspry-stamp"), width: 281, height: 70,
+    alt: "An Ebenworks and Statotech product", ko: "Ebenworks와 Statotech의 제품" },
 } as const;
 
 export const STAMP_OF: Record<IdentityKey, keyof typeof STAMPS | null> = {
   ebenworks: null, accounts: "product", imali: "product", chingu: "product", phila: "product", bidwright: "product",
-  izwi: "product", tzohar: "product", statosports: "joint", azdates: "product", esotericones: null, diaspry: "joint",
+  izwi: "product", tzohar: "product", statosports: "joint", azdates: "product", esotericones: null, diaspry: "diaspry",
 };
 
 /** A sender's stamp as both parts, linked to the company site; null where its mail carries none. */
