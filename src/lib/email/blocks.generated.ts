@@ -10,7 +10,7 @@
 //   colours: platform/accounts-hub/integration-kit/theme/tokens.json
 //   sync:   infra/scripts/sync-email-kit.py
 //   check:  infra/scripts/sync-email-kit.py --check
-//   sha256: 521aae1f7883c7e9
+//   sha256: 74564de29cc9b18c
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -75,9 +75,9 @@ export const IDENTITIES: Record<IdentityKey, { name: string; accent: string; acc
   imali: { name: "Imali AI", accent: "#00a651", accentText: "#008842", site: "imaliai.co.za" },
   chingu: { name: "Chingu Care AI", accent: "#c4613a", accentText: "#b85b37", site: "chingu-ai.ebenworks.co" },
   phila: { name: "Phila Health Ecosystem", accent: "#0b6b47", accentText: "#0b6b47", site: "phila-health.ebenworks.co" },
-  bidwright: { name: "BidWright Tender AI", accent: "#2563eb", accentText: "#2563eb", site: "bidwright-ai.ebenworks.co" },
+  bidwright: { name: "BidWright Tender AI", accent: "#2065d9", accentText: "#2065d9", site: "bidwright-ai.ebenworks.co" },
   izwi: { name: "Izwi Music OS", accent: "#c2873b", accentText: "#9b6c2f", site: "izwi-os.ebenworks.co" },
-  tzohar: { name: "Tzohar Sites", accent: "#7c5cff", accentText: "#7655ff", site: "tzohar-sites.ebenworks.co" },
+  tzohar: { name: "Tzohar Sites", accent: "#6d4df2", accentText: "#6d4df2", site: "tzohar-sites.ebenworks.co" },
   statosports: { name: "StatoSports", accent: "#dc2626", accentText: "#dc2626", site: "statosports.statotec.com" },
   azdates: { name: "A–Z Dates", accent: "#fb4a8d", accentText: "#e5055a", site: "az.dates" },
   esotericones: { name: "The ESØTËRIC Ones", accent: "#e63057", accentText: "#e4214b", site: "esotericones.com" },
@@ -673,12 +673,12 @@ export const EDITIONS: Record<EditionKey, Edition> = {
     tint: "#fde3d6", rule: "#ecd9cc", dashed: false, head: "soft", radius: 18, border: "1px solid #efe2d8", top: "none", face: "serif", btnRadius: 14, btnFull: true },
   chart: { page: "#eef2f1", sheet: "#ffffff", accent: "#0b6b47", text: "#0b6b47", fill: "#0b6b47", fillType: "#ffffff",
     tint: "#e6f0eb", rule: "#e6e1d9", dashed: false, head: "accent2", radius: 4, border: "1px solid #dde6e2", top: "none", face: "sans", btnRadius: 8, btnFull: false },
-  dossier: { page: "#eef1f6", sheet: "#ffffff", accent: "#2563eb", text: "#1f55cc", fill: "#2563eb", fillType: "#ffffff",
-    tint: "#edf3ff", rule: "#e3e8f2", dashed: false, head: "accent2", radius: 12, border: "1px solid #d9e1ef", top: "tab", face: "sans", btnRadius: 8, btnFull: false },
+  dossier: { page: "#eef1f6", sheet: "#ffffff", accent: "#2065d9", text: "#1f55cc", fill: "#2065d9", fillType: "#ffffff",
+    tint: "#e9f0fb", rule: "#e3e8f2", dashed: false, head: "accent2", radius: 12, border: "1px solid #d9e1ef", top: "tab", face: "sans", btnRadius: 8, btnFull: false },
   liner: { page: "#f1f0ee", sheet: "#fffdfb", accent: "#c2873b", text: "#8f622a", fill: "#c2873b", fillType: "#17140f",
     tint: "#f6e6c9", rule: "#eadfcd", dashed: false, head: "double", radius: 0, border: "", top: "none", face: "caps", btnRadius: 999, btnFull: false },
-  proof: { page: "#f1effa", sheet: "#ffffff", accent: "#7c5cff", text: "#5b3fe0", fill: "#7655ff", fillType: "#ffffff",
-    tint: "#f2eeff", rule: "#e6e1d9", dashed: false, head: "none", radius: 16, border: "", top: "none", face: "sans", btnRadius: 10, btnFull: false },
+  proof: { page: "#f1effa", sheet: "#ffffff", accent: "#6d4df2", text: "#5b3fe0", fill: "#6d4df2", fillType: "#ffffff",
+    tint: "#f0edfe", rule: "#e6e1d9", dashed: false, head: "none", radius: 16, border: "", top: "none", face: "sans", btnRadius: 10, btnFull: false },
   board: { page: "#eef2ee", sheet: "#ffffff", accent: "#3e8a66", text: "#2f7553", fill: "#3a8260", fillType: "#ffffff",
     tint: "#e9f4ee", rule: "#e6e1d9", dashed: false, head: "hair", radius: 14, border: "", top: "none", face: "sans", btnRadius: 10, btnFull: false },
   ticket: { page: "#fbf0f4", sheet: "#ffffff", accent: "#fb4a8d", text: "#d6065a", fill: "#fb4a8d", fillType: "#17140f",
