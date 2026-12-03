@@ -291,7 +291,7 @@ export function getEbenworksOrganizationSchema() {
         "@type": "Organization",
         name: "Chingu Care AI",
         url: "https://chingu-ai.ebenworks.co",
-        description: "The world's smartest Korean AI care companion.",
+        description: "The world's smartest AI care companion for your parents.",
       },
     ],
   };
