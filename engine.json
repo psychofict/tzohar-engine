@@ -1,14 +1,18 @@
 {
-  "version": "2.8.40",
-  "name": "Security updates",
-  "released": "2026-12-03",
+  "version": "2.8.41",
+  "name": "Tidier build tools",
+  "released": "2026-12-04",
   "highlights": [
-    "The packages your site is built with move past three published security advisories in minimatch and one in cross-spawn, both used only while the site is built. Nothing on your pages changes and nothing is asked of you; accept the update so your repository's security alerts close.",
-    "The engine's shared email code is brought up to the current Ebenworks kit. Your site's emails keep your own name and colours, and nothing is asked of you."
+    "The tools your site's own checks run with are now pinned to one version inside your repository, so each check starts straight away instead of downloading its runner first. Nothing on your pages changes and nothing is asked of you beyond accepting the update.",
+    "The engine's shared email code is brought up to the current Ebenworks kit again. Your site's emails keep your own name and colours, and nothing is asked of you."
   ],
   "breaking": [],
   "addsModules": [],
   "previous": {
+    "2.8.40": [
+      "The packages your site is built with move past three published security advisories in minimatch and one in cross-spawn, both used only while the site is built. Nothing on your pages changes and nothing is asked of you; accept the update so your repository's security alerts close.",
+      "The engine's shared email code is brought up to the current Ebenworks kit. Your site's emails keep your own name and colours, and nothing is asked of you."
+    ],
     "2.8.39": [
       "A timeline written as a vertical list now shows each milestone's longer text under its short note. Before, a milestone with both showed only the note and the longer text was dropped without a warning. A milestone with only the longer text still shows it, now in plain type instead of italics. Nothing is asked of you."
     ],
