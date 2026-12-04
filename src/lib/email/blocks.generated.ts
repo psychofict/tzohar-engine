@@ -10,7 +10,7 @@
 //   colours: platform/accounts-hub/integration-kit/theme/tokens.json
 //   sync:   infra/scripts/sync-email-kit.py
 //   check:  infra/scripts/sync-email-kit.py --check
-//   sha256: 03b2395bebfba6f2
+//   sha256: 820e7051475debe9
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -78,7 +78,7 @@ export const IDENTITIES: Record<IdentityKey, { name: string; accent: string; acc
   bidwright: { name: "BidWright Tender AI", accent: "#2065d9", accentText: "#2065d9", site: "bidwright-ai.ebenworks.co" },
   izwi: { name: "Izwi Music OS", accent: "#c2873b", accentText: "#9b6c2f", site: "izwi-os.ebenworks.co" },
   tzohar: { name: "Tzohar Sites", accent: "#6d4df2", accentText: "#6d4df2", site: "tzohar-sites.ebenworks.co" },
-  statosports: { name: "StatoSports", accent: "#dc2626", accentText: "#dc2626", site: "statosports.statotec.com" },
+  statosports: { name: "StatoSports", accent: "#002b58", accentText: "#002b58", site: "statosports.statotec.com" },
   azdates: { name: "A–Z Dates", accent: "#fb4a8d", accentText: "#e5055a", site: "az.dates" },
   esotericones: { name: "The ESØTËRIC Ones", accent: "#e63057", accentText: "#e4214b", site: "esotericones.com" },
   diaspry: { name: "Diaspry Community OS", accent: "#3e8a66", accentText: "#3a8260", site: "diaspry.ebenworks.co" },
