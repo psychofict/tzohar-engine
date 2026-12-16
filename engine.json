@@ -1,14 +1,17 @@
 {
-  "version": "2.8.42",
-  "name": "Next.js security update",
+  "version": "2.8.43",
+  "name": "Security updates",
   "released": "2026-12-16",
   "highlights": [
-    "The packages your site is built with move past eight published security advisories in Next.js, the framework your site runs on. Nothing on your pages changes and nothing is asked of you beyond accepting the update, so that your repository's security alerts close.",
-    "One address in the engine's shared email code is updated to the current Ebenworks kit. Your site's emails keep your own name and colours, and nothing is asked of you."
+    "The packages your site is built with move past two published security advisories in semver, a small version-checking helper. Nothing on your pages changes and nothing is asked of you beyond accepting the update, so that your repository's security alerts close."
   ],
   "breaking": [],
   "addsModules": [],
   "previous": {
+    "2.8.42": [
+      "The packages your site is built with move past eight published security advisories in Next.js, the framework your site runs on. Nothing on your pages changes and nothing is asked of you beyond accepting the update, so that your repository's security alerts close.",
+      "One address in the engine's shared email code is updated to the current Ebenworks kit. Your site's emails keep your own name and colours, and nothing is asked of you."
+    ],
     "2.8.41": [
       "The tools your site's own checks run with are now pinned to one version inside your repository, so each check starts straight away instead of downloading its runner first. Nothing on your pages changes and nothing is asked of you beyond accepting the update.",
       "The engine's shared email code is brought up to the current Ebenworks kit again. Your site's emails keep your own name and colours, and nothing is asked of you."
