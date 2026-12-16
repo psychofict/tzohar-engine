@@ -21,7 +21,7 @@ const text = source
   .replace(/\s+/g, " ");
 
 const B =
-  "Pictures in our emails: when you open one of our emails with pictures shown, your mail app fetches them from our mail picture host, which logs the requesting IP address (your mail service's, if it fetches pictures for you), your mail app's user agent, the picture and the time. We use the log only to keep the host working and secure, never to find out whether you opened an email. It is kept in the United States and deleted after 35 days. To stop it, set your mail app not to load pictures; our emails still read in full.";
+  "Pictures in our emails: when you open one of our emails with pictures shown, your mail app fetches them from our mail picture host, which logs your mail app's user agent, the picture and the time. We use the log only to keep the host working and secure, never to find out whether you opened an email. It is kept in the United States and deleted after 35 days. To stop it, set your mail app not to load pictures; our emails still read in full.";
 check("B, word for word", text.replace(/\s+([:;,.])/g, "$1").includes(B));
 const collect = source.slice(source.indexOf("What this site collects"), source.indexOf("Why we process it"));
 check("B sits in 'What this site collects'", collect.includes("Pictures in our emails"));

@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         <h1 className="type-display text-ink text-balance leading-[1.08] text-[calc(clamp(1.9rem,4vw,2.75rem)*var(--display-scale))]">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-sm text-ink-3">Last updated: 24 November 2026</p>
+        <p className="mt-2 text-sm text-ink-3">Last updated: 16 December 2026</p>
 
         <div className="mt-8 flex flex-col gap-6 text-[15px] leading-relaxed text-ink-2 [&_h2]:mt-4 [&_a]:text-ocean-strong [&_a:hover]:underline [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5">
           <p>
@@ -104,8 +104,7 @@ export default function PrivacyPage() {
               {sendsEmail && (
               <li>
                 <strong>Pictures in our emails:</strong> when you open one of our emails with pictures shown, your mail app
-                fetches them from our mail picture host, which logs the requesting IP address (your mail service&rsquo;s, if
-                it fetches pictures for you), your mail app&rsquo;s user agent, the picture and the time. We use the log
+                fetches them from our mail picture host, which logs your mail app&rsquo;s user agent, the picture and the time. We use the log
                 only to keep the host working and secure, never to find out whether you opened an email. It is kept in the
                 United States and deleted after 35 days. To stop it, set your mail app not to load pictures; our emails
                 still read in full.

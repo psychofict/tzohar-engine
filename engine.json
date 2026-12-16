@@ -1,13 +1,16 @@
 {
-  "version": "2.8.43",
-  "name": "Security updates",
+  "version": "2.8.44",
+  "name": "Email picture notice",
   "released": "2026-12-16",
   "highlights": [
-    "The packages your site is built with move past two published security advisories in semver, a small version-checking helper. Nothing on your pages changes and nothing is asked of you beyond accepting the update, so that your repository's security alerts close."
+    "The \"Pictures in our emails\" item in your site's privacy notice now says the log holds the user agent from a reader's mail app, the picture and the time, and the notice's \"Last updated\" line reads 16 December 2026. Nothing else on your pages changes and nothing is asked of you beyond accepting the update."
   ],
   "breaking": [],
   "addsModules": [],
   "previous": {
+    "2.8.43": [
+      "The packages your site is built with move past two published security advisories in semver, a small version-checking helper. Nothing on your pages changes and nothing is asked of you beyond accepting the update, so that your repository's security alerts close."
+    ],
     "2.8.42": [
       "The packages your site is built with move past eight published security advisories in Next.js, the framework your site runs on. Nothing on your pages changes and nothing is asked of you beyond accepting the update, so that your repository's security alerts close.",
       "One address in the engine's shared email code is updated to the current Ebenworks kit. Your site's emails keep your own name and colours, and nothing is asked of you."
