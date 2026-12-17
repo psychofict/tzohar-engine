@@ -10,7 +10,7 @@
 //   colours: platform/accounts-hub/integration-kit/theme/tokens.json
 //   sync:   infra/scripts/sync-email-kit.py
 //   check:  infra/scripts/sync-email-kit.py --check
-//   sha256: d3f96d85dd8b8d27
+//   sha256: 1feef4063dac72ae
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
@@ -75,7 +75,7 @@ export const IDENTITIES: Record<IdentityKey, { name: string; accent: string; acc
   imali: { name: "Imali AI", accent: "#00a651", accentText: "#008842", site: "imaliai.co.za" },
   chingu: { name: "Chingu Care AI", accent: "#c4613a", accentText: "#b85b37", site: "chingu-ai.ebenworks.co" },
   phila: { name: "Phila Health Ecosystem", accent: "#0b6b47", accentText: "#0b6b47", site: "philahealth.africa" },
-  bidwright: { name: "BidWright Tender AI", accent: "#2065d9", accentText: "#2065d9", site: "bidwright-ai.ebenworks.co" },
+  bidwright: { name: "BidWright Tender AI", accent: "#2065d9", accentText: "#2065d9", site: "bidwright.tech" },
   izwi: { name: "Izwi Music OS", accent: "#c2873b", accentText: "#9b6c2f", site: "izwi-os.ebenworks.co" },
   tzohar: { name: "Tzohar Sites", accent: "#6d4df2", accentText: "#6d4df2", site: "tzohar-sites.ebenworks.co" },
   statosports: { name: "StatoSports", accent: "#002b58", accentText: "#002b58", site: "statosports.statotec.com" },
