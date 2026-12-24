@@ -1,5 +1,5 @@
 /**
- * Read a request body only up to a byte cap (TZ-4 follow-up, EBE-9474).
+ * Read a request body only up to a byte cap.
  *
  * `req.json()`, `req.formData()` and `req.text()` read a body whole, and a body sent in chunks
  * declares no Content-Length, so a size check on the header never sees it. A site run with

@@ -6,7 +6,7 @@ import { allowCaller, firstUse, isDone, markDone, readTextCapped, releaseUse } f
 import { completeSignup } from "@/lib/signup";
 import { isPreviewBuild } from "@/lib/preview-build";
 
-// The page the confirm mail links to (TZS-4, EBE-6326). Opening the link only shows a button: mail
+// The page the confirm mail links to. Opening the link only shows a button: mail
 // scanners follow links, so the sign-up completes on the button's POST, once per link.
 
 function esc(s: string): string {

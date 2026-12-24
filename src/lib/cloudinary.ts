@@ -15,7 +15,7 @@ import { site } from "@/config/site";
  *
  * The folder is required for the CRM's uploads and media library. It used to default to
  * tzohar-sites/<site name>/crm, from the editable display name, so two sites whose names
- * slugify alike shared one folder and each CRM listed the other's images (EBE-6352). Tzohar
+ * slugify alike shared one folder and each CRM listed the other's images. Tzohar
  * Studio sets it when it sets up a client's CRM; without it the upload answers 501 with the
  * reason. Private vault files need only the three keys (cloudinaryKeys).
  *
@@ -135,8 +135,7 @@ export async function listFolder(
 
 /**
  * A short-lived link to a PRIVATE asset (upload type `private`), for paid files such as a vault
- * download (FLEET.md, "Security baseline": paid files live in private storage behind short-lived
- * signed links). A private asset has no public address; this download-API link is signed with
+ * download (paid files live in private storage behind short-lived signed links). A private asset has no public address; this download-API link is signed with
  * the secret and Cloudinary refuses it after `expires_at` (401). Null when Cloudinary is not
  * configured, so a caller never hands out an unsigned address. Raw files omit `format`.
  */

@@ -83,7 +83,7 @@ check("a dependency they added survives", cOut.dependencies["chart.js"], "^4.0.0
 check("and is flagged, because the release lockfile will not have it",
   c.clientOnlyDependencies, ["chart.js"]);
 
-// ── a mirror drops what the engine dropped (EBE-1312) ───────────────────────
+// ── a mirror drops what the engine dropped ───────────────────────
 // The template still listed stripe after the engine removed it; the mirror copies
 // the engine's lockfile, so keeping it made `npm ci` fail on every new client repo.
 const TEMPLATE = JSON.stringify({

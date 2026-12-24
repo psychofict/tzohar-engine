@@ -41,7 +41,7 @@ async function relay(r: Response): Promise<NextResponse> {
     );
   }
   if (!r.ok) {
-    // The hub's own text and status stay in the log (TZS-12).
+    // The hub's own text and status stay in the log.
     console.error("Profile proxy: hub answered", r.status, j?.error ?? "");
     return NextResponse.json({ error: "Couldn't reach your profile." }, { status: 502 });
   }
@@ -51,7 +51,7 @@ async function relay(r: Response): Promise<NextResponse> {
 
 export async function GET(req: NextRequest) {
   if (!HUB || !PRODUCT) return NextResponse.json({ error: "Profile is not configured." }, { status: 503 });
-  const cookie = hubSessionCookie(req.headers.get("cookie")); // only the hub session (TZS-12)
+  const cookie = hubSessionCookie(req.headers.get("cookie")); // only the hub session
   if (!cookie) return NextResponse.json({ error: "Not signed in." }, { status: 401 });
   try {
     return await relay(await hubFetch("GET", cookie));
@@ -63,9 +63,9 @@ export async function GET(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   if (!HUB || !PRODUCT) return NextResponse.json({ error: "Profile is not configured." }, { status: 503 });
-  const cookie = hubSessionCookie(req.headers.get("cookie")); // only the hub session (TZS-12)
+  const cookie = hubSessionCookie(req.headers.get("cookie")); // only the hub session
   if (!cookie) return NextResponse.json({ error: "Not signed in." }, { status: 401 });
-  // Read under the hub's own 32 KB limit as the body arrives (TZ-4 follow-up), so a larger one is
+  // Read under the hub's own 32 KB limit as the body arrives, so a larger one is
   // refused here and never held whole or sent on.
   let body: string;
   try {

@@ -1,5 +1,5 @@
 /**
- * The motion standard's guards (EBE-12569, company standard of 15 Nov 2026).
+ * The motion standard's guards (company standard of 15 Nov 2026).
  *
  *   1. The locale layout wraps the site in <MotionProvider>, which is <MotionConfig reducedMotion="user">, so
  *      Framer Motion honours prefers-reduced-motion everywhere (it ignores it otherwise).

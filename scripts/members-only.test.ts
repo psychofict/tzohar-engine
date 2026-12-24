@@ -1,5 +1,5 @@
 /**
- * Members-only content is decided on the server (security review TZS-2, EBE-6325).
+ * Members-only content is decided on the server (security review).
  *
  * Until engine 2.8.11 the vault and gallery pages were client components: every insider drop
  * (title, description, link) and every gated photo shipped in the page's scripts and HTML, and
@@ -13,7 +13,7 @@
  *      no link at all without Cloudinary settings.
  *   4. The server membership check forwards only the hub's session cookie, and reads a FREE
  *      plan, a hub error, a slow hub or a missing cookie as "not a member".
- *   5. The hub's session-info server key (EBE-6346) goes in X-Ebenworks-Session-Key from the
+ *   5. The hub's session-info server key goes in X-Ebenworks-Session-Key from the
  *      server-only HUB_SESSION_INFO_KEY, only when set, only to the hub over https and only when
  *      it can be a header; a 403 is logged without the key, never cached, and a refused key is
  *      set aside for five minutes after one more ask without it.
@@ -189,7 +189,7 @@ async function main() {
 
   if (hasVault || hasGallery) {
     console.log("Server membership check");
-    // A real key in this shell (a site's server, a secret-run) must never reach the stubs or a
+    // A real key in this shell (a site's server, a secrets wrapper) must never reach the stubs or a
     // failure's printout: every case here runs without it, and it is put back at the end.
     const savedEnv = { key: process.env.HUB_SESSION_INFO_KEY, pub: process.env.NEXT_PUBLIC_HUB_SESSION_INFO_KEY };
     delete process.env.HUB_SESSION_INFO_KEY;
@@ -271,8 +271,8 @@ async function main() {
       const none = await srv.membershipForCookie("ebenworks-session=none", { ...base, provider: "none", fetchImpl: stub(paid) });
       check('provider "none" is not a member', !none.member);
 
-      console.log("Server key for the hub (EBE-6346)");
-      // An invented key: 64 characters, as ew-platform makes them.
+      console.log("Server key for the hub");
+      // An invented key: 64 characters, as the hub makes them.
       const KEY = "K".repeat(32) + "e".repeat(32);
       const logged: string[] = [];
       const logError = (m: string) => logged.push(m);

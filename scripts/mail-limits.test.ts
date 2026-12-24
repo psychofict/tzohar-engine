@@ -1,5 +1,5 @@
 /**
- * The visitor-mail forms cannot be made to mail strangers (security review TZS-4, EBE-6326).
+ * The visitor-mail forms cannot be made to mail strangers (security review).
  *
  * Before the fix the contact, newsletter and Inner Circle routes limited only by the first
  * X-Forwarded-For entry, in one instance's memory: a script that changed that header, or simply

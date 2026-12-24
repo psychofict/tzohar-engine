@@ -1,5 +1,5 @@
 /**
- * JSON-LD escaping (src/lib/json-ld.ts, EBE-515). Site owners write the text that
+ * JSON-LD escaping (src/lib/json-ld.ts). Site owners write the text that
  * ends up in these blocks, so "</script>" in a page title must not close the
  * element. Run: npx --yes tsx scripts/json-ld.test.ts
  */

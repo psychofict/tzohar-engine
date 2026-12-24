@@ -110,7 +110,7 @@ export default function MusicPage() {
         actions={
           <>
             {/* The site's own first listening platform (src/lib/streaming.ts); this used to be the
-                reference build's artist for every site (EBE-7032). */}
+                reference build's artist for every site. */}
             {streamingPlatforms[0] && (
               <ButtonLink href={streamingPlatforms[0].url} target="_blank" rel="noopener noreferrer" variant="primary" size="md">
                 {tc("listenNow")}

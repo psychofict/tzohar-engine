@@ -1,5 +1,5 @@
 /**
- * The privacy notice names exactly the analytics a site loads (EBE-7044, decision EBE-7056).
+ * The privacy notice names exactly the analytics a site loads.
  *
  * Checks src/lib/analytics.ts's list for each combination of settings (Vercel Web Analytics
  * always; Google Analytics, Plausible and Naver Analytics only when set), the notice's wording

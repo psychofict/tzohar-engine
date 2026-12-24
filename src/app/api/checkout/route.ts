@@ -26,7 +26,7 @@ const HUB = (process.env.ACCOUNTS_URL || process.env.NEXT_PUBLIC_ACCOUNTS_URL ||
 const PRODUCT = membership.hubProduct ?? "";
 
 export async function POST(req: NextRequest) {
-  // A preview build sells nothing (src/lib/preview-build.ts, EBE-7066): before launch no licence
+  // A preview build sells nothing (src/lib/preview-build.ts): before launch no licence
   // or payout terms are in place, so the request is refused before anything is read or sent to
   // the hub, and no checkout page is ever opened from a preview.
   if (isPreviewBuild) {
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Membership is not configured." }, { status: 503 });
   }
 
-  // Read under a byte cap as the body arrives (TZ-4 follow-up): this route is open to anyone, and
+  // Read under a byte cap as the body arrives: this route is open to anyone, and
   // its body is a plan name and an interval.
   const read = await readJsonBody(req, BODY_CAPS.checkout);
   if (!read.ok && read.status === 413) {
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing plan." }, { status: 400 });
   }
 
-  // Only the hub's own session cookie goes to the hub (TZS-12).
+  // Only the hub's own session cookie goes to the hub.
   const cookie = hubSessionCookie(req.headers.get("cookie"));
   if (!cookie) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Too many attempts. Try again in a few minutes." }, { status: 429 });
     }
     if (!r.ok) {
-      // The hub's own text and status stay in the log (TZS-12).
+      // The hub's own text and status stay in the log.
       console.error("Checkout proxy: hub answered", r.status, data?.error || data?.data?.error || "");
       return NextResponse.json({ error: "Checkout is unavailable right now." }, { status: 502 });
     }

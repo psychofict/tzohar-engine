@@ -147,7 +147,7 @@ export default function JoinPage() {
                   {isPreviewBuild ? (
                     /*
                      * A preview build takes no sign-ups and sells nothing: /api/superfan and
-                     * /api/checkout answer 404 there (EBE-7062, EBE-7066), so every plan shows the note.
+                     * /api/checkout answer 404 there, so every plan shows the note.
                      */
                     <p className="flex min-h-12 items-center justify-center rounded-full border border-line px-5 py-2 text-center text-sm font-semibold text-ink-2">
                       {t.has(PREVIEW_NOTE_KEY) ? t(PREVIEW_NOTE_KEY) : PREVIEW_NOTE_FALLBACK}
@@ -226,7 +226,7 @@ export default function JoinPage() {
         )}
         <div className="mt-8">
           {/* `acceptedSpoken` came after many client repos were made, and messages are client-owned:
-              without it the strip's own "We accept {list}." is read out (EBE-7584). */}
+              without it the strip's own "We accept {list}." is read out. */}
           <AcceptedMethods
             align="center"
             caption={t("footnote")}

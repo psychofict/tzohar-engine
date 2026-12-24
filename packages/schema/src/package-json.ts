@@ -131,7 +131,7 @@ export function mergePackageJson(
      * For a straight mirror (`refreshEngineMirror`): drop dependencies the engine no
      * longer has instead of keeping them. The mirror takes the engine's lockfile
      * wholesale, so a kept extra makes `npm ci` fail ("Missing: stripe from lock
-     * file", EBE-1312). The dropped names are still reported in
+     * file"). The dropped names are still reported in
      * `clientOnlyDependencies`. Client syncs keep the default.
      */
     dropClientOnly?: boolean;

@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
 
   const cfg = cloudinaryConfig();
   if (!cfg && cloudinaryFolderMissing()) {
-    // Never a folder guessed from the site's name, which another site may share (EBE-6352).
+    // Never a folder guessed from the site's name, which another site may share.
     console.warn("[crm upload] CLOUDINARY_FOLDER is not set: uploads are off until it is.");
     return NextResponse.json({ success: false, error: folderMissingMessage() }, { status: 501 });
   }
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Read under a byte cap as the body arrives (TZ-4 follow-up): a body sent in chunks declares no length.
+  // Read under a byte cap as the body arrives: a body sent in chunks declares no length.
   let form: FormData;
   try {
     form = await readFormCapped(req, BODY_CAPS.adminUpload);
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
       data: { driver: "cloudinary", path: stored.url, bytes: stored.bytes },
     });
   } catch (err) {
-    // Cloudinary's or sharp's own answer stays in the log (TZS-12).
+    // Cloudinary's or sharp's own answer stays in the log.
     console.error("[crm] upload failed:", err);
     return NextResponse.json({ success: false, error: "The upload failed. Try again in a minute." }, { status: 502 });
   }

@@ -1,5 +1,5 @@
 /**
- * The engine's CSP report endpoint (src/lib/csp-report.ts, EBE-515): it answers an
+ * The engine's CSP report endpoint (src/lib/csp-report.ts): it answers an
  * empty 204, logs one "[csp]" line per violation without query strings, and caps one
  * address. Run: npx --yes tsx scripts/csp-report.test.ts
  */

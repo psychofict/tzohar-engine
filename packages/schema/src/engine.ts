@@ -68,7 +68,7 @@ export const EXCLUDED_PREFIXES = [
    * Our release script for Tzohar Studio (project `tzohar-studio` on our Vercel
    * account), one of five identical fleet siblings. It sits under `scripts/` and
    * was about to ride the template refresh into every new client repo and the
-   * public engine mirror (EBE-1312). A client deploys its own project its own way.
+   * public engine mirror. A client deploys its own project its own way.
    */
   "scripts/deploy-prod.sh",
   /**
@@ -194,7 +194,7 @@ export const ENGINE_PREFIXES = [
  * them: a client repo made before the template held them, and the public engine
  * mirror, showed seven broken images on /join the day membership was switched
  * on, and a change to the marks in the hub's payment kit never reached any
- * client (EBE-7584). They are written by `infra/scripts/sync-payment-ui.py`,
+ * client. They are written by the payment kit's sync script,
  * never by hand. A client could still have put its own file here before, so a
  * first sync that finds a different file under these folders lists it as a
  * conflict, which an operator must tick, never as an update ticked by default

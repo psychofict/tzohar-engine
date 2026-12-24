@@ -1,7 +1,7 @@
 /**
  * The acknowledgement a visitor gets after using a site's contact form.
  *
- * Eben approved the customer email design on 20 Oct 2026 (brand repository, customer-email/). Who
+ * The customer email design is that of 20 Oct 2026. Who
  * the mail is from decides whose paper it is:
  *
  * - The site's address is on ebenworks.co (the reference build, or a site that has no mail domain
@@ -50,8 +50,8 @@ function host(url: string): string {
 }
 
 /**
- * A service reply to someone who wrote in, so Eben's 12 Oct order on customer messages does not hold
- * it back; it is the same one mail the form always sent.
+ * A service reply to someone who wrote in, not a message the site starts: the same one mail
+ * the form always sent.
  */
 export function contactAcknowledgement(site: SiteForMail, input: { type?: unknown; name?: unknown; artistName?: unknown }): ContactAck {
   const first = firstName(input.name || input.artistName);

@@ -37,7 +37,7 @@ export default async function AdminMediaPage() {
         </div>
       </header>
 
-      {/* Keys without the upload folder: say so here, before anyone picks a file (EBE-6352). */}
+      {/* Keys without the upload folder: say so here, before anyone picks a file. */}
       {cloudinaryFolderMissing() ? <div className="crm-note">{folderMissingMessage()}</div> : <Uploader />}
 
       {uploaded && (

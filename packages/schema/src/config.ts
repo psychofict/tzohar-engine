@@ -254,7 +254,7 @@ export const crmSchema = z.object({
 
 // ── Legal — who runs the site, for the privacy notice ─────────────────────
 /**
- * The site's operator: the client, not the studio that built it (Eben, 24 Nov 2026). The privacy
+ * The site's operator: the client, not the studio that built it (24 Nov 2026). The privacy
  * notice at /privacy names this operator as the one responsible for visitors' data, and names
  * Ebenworks Systems (Private) Limited as the company that builds and hosts the site for them.
  * Every field is optional so a site that sets none still gets a correct notice.

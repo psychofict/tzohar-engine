@@ -8,7 +8,7 @@ import { isPreviewBuild } from "@/lib/preview-build";
  * what it collects, worked out from the site's own settings so the notice lists only what the
  * site actually has.
  *
- * The operator is the client (Eben, 24 Nov 2026): the person or business the site belongs to is
+ * The operator is the client (24 Nov 2026): the person or business the site belongs to is
  * responsible for its visitors' data, and Ebenworks builds and hosts the site for them. The
  * notice used to name Ebenworks as the operator of every client's site, with Ebenworks' own
  * privacy address, and listed a newsletter and a contact form whether or not the site had them.

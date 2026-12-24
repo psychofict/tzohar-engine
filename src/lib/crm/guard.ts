@@ -6,7 +6,7 @@ import { CRM_COOKIE, hasCrmSession, tokenIsValid } from "./auth";
 
 /**
  * The CRM's access checks, called at the top of every page and route under
- * `src/app/admin` and `src/app/api/admin` (security review TZS-5).
+ * `src/app/admin` and `src/app/api/admin` (security review).
  *
  * A check in a Next layout is not an access check: a client-side navigation sends the
  * router state it already holds, and Next then renders only the segments that differ,

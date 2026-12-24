@@ -1,6 +1,6 @@
 /**
- * A preview build's contact form, sign-ups and paid checkout are closed (EBE-7044, EBE-7062,
- * EBE-7066, src/lib/preview-build.ts).
+ * A preview build's contact form, sign-ups and paid checkout are closed
+ * (src/lib/preview-build.ts).
  *
  * Before the fixes a site built with TZOHAR_PREVIEW=1 still took contact messages and sign-ups:
  * /api/contact mailed the preview's configured address, and /api/newsletter and /api/superfan
@@ -37,7 +37,7 @@ process.env.CONTACT_EMAIL = "owner@example.invalid";
 // (without it, src/lib/mail-guard.ts counts in memory and fetches nothing).
 process.env.UPSTASH_REDIS_REST_URL = "https://store.example.invalid";
 process.env.UPSTASH_REDIS_REST_TOKEN = "not-a-token";
-// A made-up hub, so a checkout forwarded to the hub would show up as a fetch (EBE-7066).
+// A made-up hub, so a checkout forwarded to the hub would show up as a fetch.
 process.env.ACCOUNTS_URL = "https://hub.example.invalid";
 
 type Post = (req: NextRequest) => Promise<Response>;
@@ -47,7 +47,7 @@ type Post = (req: NextRequest) => Promise<Response>;
  * pathModuleOwners): /api/superfan is the vault's, /api/checkout the membership's. A client repo whose site has that module off does not
  * have the file, so it is imported by a plain string after a check (the type checker resolves only
  * a literal path) and its block is skipped with a note. A missing route fails instead when the site
- * has the module on, or in the engine itself, where studio/engine.release.json is (EBE-7076).
+ * has the module on, or in the engine itself, where studio/engine.release.json is.
  */
 async function moduleRoute(route: string): Promise<{ POST: Post } | null> {
   if (existsSync(new URL(`${route}.ts`, import.meta.url))) return (await import(route)) as { POST: Post };

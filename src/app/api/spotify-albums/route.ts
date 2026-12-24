@@ -4,7 +4,7 @@ import { BoundedCache, SPOTIFY_MISS_TTL_MS, allowSpotifyCall, knownAlbumIds, not
 let tokenCache: { token: string; expiry: number } | null = null;
 const CACHE_DURATION = 24 * 60 * 60 * 1000;
 // One entry per album, each with its own fixed expiry; only the discography's albums are ever
-// stored, so the cap is a backstop (TZS-11).
+// stored, so the cap is a backstop.
 const albumCache = new BoundedCache<AlbumInfo>(500, CACHE_DURATION);
 // Albums Spotify says do not exist (400 or 404), left alone for an hour; a 429 or an error is
 // tried again next time.
@@ -59,7 +59,7 @@ export async function GET(request: Request) {
   }
 
   // Only albums the site's own discography names are looked up: the site's Spotify app is not a
-  // proxy for anyone's ids (TZS-11).
+  // proxy for anyone's ids.
   const known = knownAlbumIds();
   if (rawIds.some((id) => !known.has(id))) {
     return NextResponse.json({ error: "Invalid ids parameter" }, { status: 400 });

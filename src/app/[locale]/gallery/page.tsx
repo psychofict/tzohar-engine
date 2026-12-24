@@ -9,7 +9,7 @@ import { galleryItems, galleryCategories, galleryVideos } from "@/data/gallery";
 import { heroes } from "@/data/artist";
 
 /*
- * Members-only on the server (security review TZS-2, EBE-6325). Until engine 2.8.11 this page
+ * Members-only on the server (security review). Until engine 2.8.11 this page
  * was a client component that shipped every photo, caption and video to every visitor and
  * blurred them for non-members. The hub is asked here now; a non-member's page carries the
  * photo count and twelve blur placeholders, and the photos only reach a paid member.

@@ -95,7 +95,7 @@ for (const f of files) {
 }
 
 // module -> gated subtrees, from requireModule() in a route's source. The CRM's pages gate through
-// requireCrm() (src/lib/crm/guard.ts, TZS-5), which is requireModule("crm") and a session check;
+// requireCrm() (src/lib/crm/guard.ts), which is requireModule("crm") and a session check;
 // the guard's own file is not a route and gates nothing.
 const gates = new Map();
 for (const f of files) {
@@ -185,7 +185,7 @@ const PUBLIC_ASSET_USERS = {
 };
 for (const [prefix, user] of Object.entries(PUBLIC_ASSET_USERS)) {
   // A client repo with the owning module off has no loader (it was pruned), and maybe marks
-  // left behind; leave them out rather than fail the script there (EBE-7076). In the engine,
+  // left behind; leave them out rather than fail the script there. In the engine,
   // studio/scripts/payment-marks.test.ts fails if the marks lose the loader's owners.
   if (!files.includes(user) || !table[user]) continue;
   // Listed like the code above, so a mark the hub's sync script has just written counts before

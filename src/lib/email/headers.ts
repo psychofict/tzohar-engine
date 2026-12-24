@@ -1,5 +1,5 @@
 /**
- * The plain-text parts of a mail's headers: the subject and the From line (EBE-9909).
+ * The plain-text parts of a mail's headers: the subject and the From line.
  *
  * A header is not HTML, so a value a person typed goes in as typed ("Tendai & Sons", not
  * "Tendai &amp; Sons"), on one line, and within the length a mail app shows. Only the HTML body

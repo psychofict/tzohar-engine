@@ -1,5 +1,5 @@
 /**
- * Limits for the Spotify routes (security review TZS-11, EBE-6328).
+ * Limits for the Spotify routes (security review).
  *
  * /api/spotify-artist/[id] and /api/spotify-albums call Spotify with the site's own app
  * credentials. Before this they fetched any id a caller named, with no limit, so anyone could use

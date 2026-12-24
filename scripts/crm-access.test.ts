@@ -1,5 +1,5 @@
 /**
- * The client CRM's access checks (security review TZS-5).
+ * The client CRM's access checks (security review).
  *
  * 1. Every page under src/app/admin (the login page aside) starts with `await requireCrm()`,
  *    and every handler under src/app/api/admin starts with `refuseCrmRequest(...)`. A check in
@@ -114,7 +114,7 @@ async function main() {
   // The CRM belongs to the crm module (packages/schema/src/module-paths.ts): a client repo whose
   // site has it off has none of these files, so there is nothing to check. A missing CRM fails
   // instead when the site has the module on, when part of it is still here, or in the engine
-  // itself, where studio/engine.release.json is (EBE-7076).
+  // itself, where studio/engine.release.json is.
   const crmFiles = ["posts", "pages", "settings", "upload", "login", "logout"].map((r) => `src/app/api/admin/${r}/route.ts`);
   const missing = crmFiles.filter((f) => !existsSync(join(ROOT, f)));
   if (missing.length) {

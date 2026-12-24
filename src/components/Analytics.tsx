@@ -7,7 +7,7 @@ import { analyticsTools, type AnalyticsTool } from "@/lib/analytics";
 /**
  * Every analytics script the site loads, and nothing else: the list comes from
  * src/lib/analytics.ts, which the privacy notice reads too, so the notice names exactly
- * what runs here (EBE-7044). scripts/check-analytics-notice.mjs fails the build if an
+ * what runs here. scripts/check-analytics-notice.mjs fails the build if an
  * analytics script is loaded anywhere else.
  */
 function Tool({ tool }: { tool: AnalyticsTool }): React.JSX.Element | null {

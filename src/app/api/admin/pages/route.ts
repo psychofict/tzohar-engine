@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   const refused = refuseCrmRequest(req, { body: "json" });
   if (refused) return refused;
 
-  // Read under a byte cap as the body arrives (TZ-4 follow-up): a body sent in chunks declares no length.
+  // Read under a byte cap as the body arrives: a body sent in chunks declares no length.
   const read = await readJsonBody(req, BODY_CAPS.adminPage);
   if (!read.ok) {
     return NextResponse.json(

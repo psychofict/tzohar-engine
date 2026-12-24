@@ -1,8 +1,7 @@
 /**
  * The mail a site built on the engine sends to its visitors, in the site's own name.
  *
- * Eben approved the customer email design on 20 Oct 2026 (brand repository, customer-email/,
- * decision 14, and his yes for client sites the same day): mail a product sends in a customer's
+ * The customer email design of 20 Oct 2026 covers client sites too: mail a product sends in a customer's
  * name is the customer's paper. It is the tenant edition of the Record from the shared email kit
  * (blocks.generated.ts): the site's name heads it, the site's own accent colours it, and the one
  * mention of us is the small Tzohar Sites footer block under it. Every message has a text part.
@@ -21,7 +20,7 @@ import { R, esc, mailPictureUrl, renderRecord, type Block } from "./blocks.gener
 export const TZOHAR = {
   name: "Tzohar Sites",
   url: "https://tzohar-sites.ebenworks.co",
-  // Linked from the mail picture host, never carried inside the message (EBE-9568).
+  // Linked from the mail picture host, never carried inside the message.
   logoUrl: mailPictureUrl("tzohar-logo"),
   logoWidth: 88,
   logoHeight: 48,
@@ -36,7 +35,7 @@ export type SiteForMail = {
 };
 
 const INK = "#17140f";
-/** A fill under this luminance is a deep step; light only (infra/docs/BRAND.md). */
+/** A fill under this luminance is a deep step; light only. */
 const MIN_FILL_LUMINANCE = 0.16;
 
 function luminance(hex: string): number {
@@ -177,7 +176,7 @@ export function innerCircleWelcome(site: SiteForMail): SiteMessage {
 }
 
 /** The confirm-your-address mail a newsletter or Inner Circle sign-up gets first: nothing else is
- *  sent and no list holds the address until its button is pressed (TZS-4, EBE-6326). It carries
+ *  sent and no list holds the address until its button is pressed. It carries
  *  no unsubscribe line, because the address is on no list yet. */
 export function signupConfirmation(site: SiteForMail, kind: "newsletter" | "superfan", link: string): SiteMessage {
   const what = kind === "superfan" ? `the ${site.name} Inner Circle` : `the ${site.name} mailing list`;

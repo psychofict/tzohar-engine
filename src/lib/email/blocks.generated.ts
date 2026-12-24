@@ -6,10 +6,6 @@
 // kit and re-run the sync; an edit here is overwritten and takes the fix away
 // from every other product, which is the exact failure this file exists to end.
 //
-//   source: platform/accounts-hub/integration-kit/email/blocks.ts
-//   colours: platform/accounts-hub/integration-kit/theme/tokens.json
-//   sync:   infra/scripts/sync-email-kit.py
-//   check:  infra/scripts/sync-email-kit.py --check
 //   sha256: 1feef4063dac72ae
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -45,7 +41,7 @@
  */
 
 /* TOKENS:BEGIN — generated from integration-kit/theme/tokens.json by
-   infra/scripts/sync-email-kit.py. Do not edit between these markers. */
+   the sync script. Do not edit between these markers. */
 export const T = {
   width: 600,
   font: "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
@@ -156,15 +152,15 @@ function contrast(a: string, b: string): number {
 }
 
 /**
- * A button ground under this luminance reads as dark. Light only (Eben, 12 Oct 2026,
- * EBE-1304): a brand colour used as a fill is mid-tone or bright, never a deep step.
+ * A button ground under this luminance reads as dark. Light only (12 Oct 2026):
+ * a brand colour used as a fill is mid-tone or bright, never a deep step.
  */
 export const MIN_BUTTON_LUMINANCE = 0.16;
 
 /**
  * The fill and type colour for a call to action. A product's accentText with white
  * type, unless that ground is deep: then the identity's own accent with ink type, the
- * company's primary action (infra/docs/BRAND.md, "Light only": orange with ink).
+ * company's primary action (orange with ink).
  */
 export function buttonColours(accentText: string): { fill: string; type: string } {
   if (luminance(accentText) >= MIN_BUTTON_LUMINANCE) return { fill: accentText, type: "#ffffff" };
@@ -298,7 +294,7 @@ export const b = {
           `<th align="left" bgcolor="${T.band}" style="text-align:left;background:${T.band};border:1px solid ${T.rule};padding:7px 9px;font-family:${T.font};font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:${accentText};">${esc(h)}</th>`).join("")}</tr>` +
         rows.map(r => `<tr>${r.map(c =>
           `<td style="border:1px solid ${T.rule};padding:7px 9px;font-family:${T.font};font-size:13px;line-height:1.5;color:${T.inkSoft};white-space:pre-wrap;vertical-align:top;">${esc(c) || "&mdash;"}</td>`).join("")}</tr>`).join("") +
-        // Closed, as in blocks.py: an open table made a browser lift the next paragraph above it (EBE-2295).
+        // Closed, as in blocks.py: an open table made a browser lift the next paragraph above it.
         `</table>`,
       text: [line(headers), widths.map(w => "-".repeat(w)).join("  "), ...rows.map(line)]
         .map(row => row.replace(/\s+$/, "")).join("\n"),
@@ -384,15 +380,15 @@ const SHELL_STYLE = `<style>
 
 /**
  * Every brand picture a mail shows is a linked https picture from the mail picture host: a private bucket behind
- * its own CDN name, apart from every site and domain of ours, and no picture rides inside a message (EBE-9568,
- * Eben 5 Nov 2026). The Gmail iPhone app never fetches a nameless inline picture and lists a named one as an
+ * its own CDN name, apart from every site and domain of ours, and no picture rides inside a message
+ * (5 Nov 2026). The Gmail iPhone app never fetches a nameless inline picture and lists a named one as an
  * attachment, so neither inline form showed the brand there. A file's name holds the first 12 hex of its
  * SHA-256 and is never changed or deleted, so a mail keeps the picture it was sent with; a new picture is a new
  * file, a new row here and a new kit version. The table holds each name's current file and is generated from
- * mail-pictures.json (infra/scripts/mail-pictures.py build --hub) by infra/scripts/sync-email-kit.py.
+ * mail-pictures.json (the picture build) by the sync script.
  */
 /* MAIL_PICTURES:BEGIN — generated from integration-kit/email/mail-pictures.json by
-   infra/scripts/sync-email-kit.py. Do not edit by hand. */
+   the sync script. Do not edit by hand. */
 export const MAIL_PICTURE_BASE = "https://d2206v2aiz5pdr.cloudfront.net";
 export const MAIL_PICTURES = {
   "azdates-icon": { file: "m/azdates-icon-f1177ba85edc.png", width: 192, height: 192, alt: "A–Z Dates app icon", altKo: "A–Z Dates 앱 아이콘" },
@@ -425,7 +421,7 @@ export function mailPictureUrl(name: MailPictureName): string {
 }
 
 /**
- * The stamp every product email carries (SO-39, Eben 22 Oct 2026): "An Ebenworks product", or the
+ * The stamp every product email carries (22 Oct 2026): "An Ebenworks product", or the
  * joint stamp on a product Ebenworks builds with Statotech Systems. Mail clients show no SVG, so
  * each is a 2x PNG drawn from theme/EbenworksStamp.tsx and theme/JointStamp.tsx by
  * ebenworks-website's scripts/assets/build-email-stamps.mjs and linked from the mail picture host.
@@ -441,7 +437,7 @@ export const STAMPS = {
     alt: "An Ebenworks product", ko: "Ebenworks의 제품" },
   joint: { src: mailPictureUrl("ebenworks-joint-stamp"), width: 278, height: 70,
     alt: "A joint product of Ebenworks and Statotech Systems", ko: "Ebenworks와 Statotech Systems의 공동 제품" },
-  // Diaspry Community OS: the language standard's own stamp (Eben's yes, 1 Dec 2026, EBE-17003).
+  // Diaspry Community OS: the language standard's own stamp (1 Dec 2026).
   diaspry: { src: mailPictureUrl("diaspry-stamp"), width: 281, height: 70,
     alt: "An Ebenworks and Statotech product", ko: "Ebenworks와 Statotech의 제품" },
 } as const;
@@ -524,7 +520,7 @@ export type EmailOpts = {
  *
  * The column is fluid: width 100%, at most T.width (600px). A fixed 600px table made
  * a 390px phone shrink the whole message to fit, so 16px body type read at about
- * 10px (EBE-1667). Classic Outlook ignores max-width, so a conditional fixed-width
+ * 10px. Classic Outlook ignores max-width, so a conditional fixed-width
  * table holds it at 600px there. The style block only narrows the padding on a
  * phone; a client that drops it keeps the inline padding and a fluid column.
  */
@@ -534,7 +530,7 @@ export function renderEmail(opts: EmailOpts): { html: string; text: string } {
   const ko = opts.lang?.startsWith("ko");
   const font = ko ? T.fontKo : T.font;
   // Korean keeps each word whole: by default a phone breaks between any two syllables, so a
-  // footer read "...보내 드리는 메일입니" / "다." at 390px (EBE-2295). keep-all breaks only
+  // footer read "...보내 드리는 메일입니" / "다." at 390px. keep-all breaks only
   // at spaces. The body blocks were built before the language was known, so in a Korean
   // message their Latin stack is swapped for the Korean one with keep-all beside it; a
   // block that already names the Korean stack is left as it is. English output is unchanged.
@@ -1163,7 +1159,7 @@ export type RecordOpts = {
   links: { label: string; href: string }[];
   /** The company sign-off line (Ebenworks mail). */
   motto?: boolean;
-  /** false leaves the Ebenworks stamp off (productStamp; SO-39 puts it on every product email). */
+  /** false leaves the Ebenworks stamp off (productStamp; every product email carries it). */
   productMark?: false;
   /** The product footer block on mail sent in a customer's own name; it carries the stamp. */
   sentWith?: { name: string; line: string; linkLabel: string; href: string; logoUrl?: string; logoWidth?: number; logoHeight?: number };

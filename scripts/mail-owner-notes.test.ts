@@ -1,5 +1,5 @@
 /**
- * The notes a site sends its owner, and the From line a site sends under (EBE-9909).
+ * The notes a site sends its owner, and the From line a site sends under.
  *
  * - The contact form's owner note: a plain, one-line subject of at most 78 characters (a long typed
  *   name is cut with "…" and stays whole in the body), the typed values escaped once in the HTML

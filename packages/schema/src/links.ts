@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Links a visitor follows (TZ-2, security review of 5 Nov 2026).
+ * Links a visitor follows (security review of 5 Nov 2026).
  *
  * `z.url()` and `z.string()` alone accept any scheme, so an owner could store `javascript:` or
  * `data:` as their site's address, a social link, a button or a press link. React neutralises a

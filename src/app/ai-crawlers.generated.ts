@@ -8,9 +8,6 @@
 // no permission is granted to reproduce these sites in a training corpus, and
 // ignoring robots.txt does not create one.
 //
-//   source: infra/docs/ai-crawlers.json
-//   sync:   infra/scripts/sync-ai-crawlers.py
-//   check:  infra/scripts/sync-ai-crawlers.py --check
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const AI_CRAWLER_POLICY_VERSION = "1.0";

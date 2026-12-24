@@ -13,7 +13,7 @@ import { cookies } from "next/headers";
  *
  * The cookie is a signed, expiring bearer token: `<expiry>.<hmac>`. The HMAC covers
  * the expiry and a tag derived from the current CRM_PASSWORD, so changing the
- * password ends every session at once (TZS-5). There is no server-side session store
+ * password ends every session at once. There is no server-side session store
  * because there is nothing to store — the only fact being asserted is "this browser
  * proved it knows the current password before <expiry>".
  */
@@ -21,10 +21,10 @@ import { cookies } from "next/headers";
 // Engine-wide, not per-client: each client site is its own isolated deploy on
 // its own host, so there is nothing to collide with. The `__Host-` prefix makes the
 // browser refuse the cookie unless it is Secure, host-only (no Domain) and on `/`,
-// so no sibling host of the same site can set or overwrite it (TZS-5). Browsers
+// so no sibling host of the same site can set or overwrite it. Browsers
 // treat http://localhost as secure, so local development still works.
 const COOKIE = "__Host-tzohar_crm";
-/** The name engines before TZS-5 used; logout clears it too. */
+/** The name older engines used; logout clears it too. */
 export const LEGACY_CRM_COOKIE = "tzohar_crm";
 const TTL_SECONDS = 60 * 60 * 12; // a working day; re-auth after that
 
@@ -58,7 +58,7 @@ const COMPARE_KEY = randomBytes(32);
 
 /**
  * Constant-time compare whose running time tells nothing about either value's
- * length: both sides are HMACed to 32 bytes first (TZS-5; the old compare returned
+ * length: both sides are HMACed to 32 bytes first (the old compare returned
  * early on a length mismatch).
  */
 function safeEqual(a: string, b: string): boolean {

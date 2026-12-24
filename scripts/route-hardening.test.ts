@@ -1,5 +1,5 @@
 /**
- * Small hardening of the engine's routes (security review TZS-12).
+ * Small hardening of the engine's routes (security review).
  *
  * 1. A failed save in the CRM, a failed upload and a failed checkout answer a fixed text: GitHub's
  *    or the hub's own answer (repository path included) stays in the server log. A content error
@@ -8,7 +8,7 @@
  *    Auth.js chunks) to the hub, never the site's other cookies.
  * 3. The CRM routes answer 404 when the site has the crm module off (also in crm-access.test.ts).
  * 4. Newsletter and superfan report a failure when Resend refuses the confirm mail, or (on the
- *    confirm button, TZS-4) the note to the site owner.
+ *    confirm button) the note to the site owner.
  *
  * Run: npx --yes tsx scripts/route-hardening.test.ts
  * No network: global fetch is replaced, so nothing reaches GitHub, Cloudinary, Resend or the hub.
@@ -58,8 +58,7 @@ type Route = Record<"GET" | "POST" | "PUT", Handler>;
  * A client repo whose site has that module off does not have the file, so it is imported by a plain
  * string after a check (the type checker resolves only a literal path) and its checks are skipped
  * with a note. A missing route fails instead when the site has the module on (`modulesOn`, read
- * before the test switches crm on), or in the engine itself, where studio/engine.release.json is
- * (EBE-7076).
+ * before the test switches crm on), or in the engine itself, where studio/engine.release.json is.
  */
 let modulesOn: readonly string[] = [];
 async function moduleRoute(route: string): Promise<Route | null> {
@@ -304,7 +303,7 @@ async function main() {
   }
 
   console.log("4. Newsletter and superfan check Resend's answer");
-  // Since TZS-4 (EBE-6326) a sign-up sends only a confirm mail; the owner's note and the welcome
+  // Since the security review a sign-up sends only a confirm mail; the owner's note and the welcome
   // follow the button on /api/newsletter/confirm. Each case uses its own caller and address, so
   // the mail limits (scripts/mail-limits.test.ts) stay out of the way.
   const confirm = (await import("../src/app/api/newsletter/confirm/route")).POST;

@@ -131,7 +131,7 @@ async function main() {
     generated++;
   }
 
-  // The browser's map leaves out photos only the members-only gallery shows (TZS-2, EBE-6325).
+  // The browser's map leaves out photos only the members-only gallery shows.
   const { galleryCount } = writeBlurMaps(out, sizes);
   console.log(
     `generate-blur: ${Object.keys(out).length} placeholders (${generated} new, ` +

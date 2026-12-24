@@ -4,7 +4,7 @@ import { BoundedCache, SPOTIFY_MISS_TTL_MS, allowSpotifyCall, knownArtistIds, no
 let tokenCache: { token: string; expiry: number } | null = null;
 
 const CACHE_DURATION = 24 * 60 * 60 * 1000; // 24 hours
-// Only the roster's artists are ever stored, so the cap is a backstop (TZS-11).
+// Only the roster's artists are ever stored, so the cap is a backstop.
 const artistDetailCache = new BoundedCache<unknown>(200, CACHE_DURATION);
 // Artists Spotify says do not exist (400 or 404), left alone for an hour.
 const artistMisses = new BoundedCache<true>(200, SPOTIFY_MISS_TTL_MS);
@@ -46,7 +46,7 @@ export async function GET(
   }
 
   // Only an artist on the site's own roster is looked up: the site's Spotify app is not a proxy
-  // for anyone's ids (TZS-11).
+  // for anyone's ids.
   if (!knownArtistIds().has(id) || artistMisses.get(id)) {
     return NextResponse.json({ error: "Artist not found" }, { status: 404 });
   }

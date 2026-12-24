@@ -1,5 +1,5 @@
 /**
- * The one cookie a hub proxy route forwards to the Accounts Hub (security review TZS-12).
+ * The one cookie a hub proxy route forwards to the Accounts Hub (security review).
  *
  * The browser sends this site's whole Cookie header: the CRM session, analytics and
  * anything else set on the site's host. The hub needs only its own session, which

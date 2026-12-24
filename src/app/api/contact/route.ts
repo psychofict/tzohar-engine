@@ -15,7 +15,7 @@ function escapeHtml(str: string): string {
 }
 
 // The fields the engine's contact forms send (src/app/[locale]/contact/page.tsx), each with its
-// longest accepted length; anything else is dropped before the owner's note is written (TZS-4).
+// longest accepted length; anything else is dropped before the owner's note is written.
 const FIELDS: Record<string, number> = {
   type: 40, name: 120, message: 5000, outlet: 120, artistName: 120,
   eventType: 200, date: 40, location: 200, deadline: 40, topic: 2000,
@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
       (await recipientHasRoom(email, "contact")).ok && (await allowSiteSend("visitor")).ok && (await allowRecipient(email, "contact")).ok;
     if (!ackAllowed) return NextResponse.json({ success: true });
 
-    // Auto-reply to the sender, on the support desk format and signature (SO-11, EBE-2278). From an
+    // Auto-reply to the sender, on the support desk format and signature. From an
     // ebenworks.co site address it goes out as Tzohar Sites Support; a site with its own mail domain
     // keeps its own name (src/lib/email/supportDesk.ts).
     const ack = contactAcknowledgement(site, { type, name, artistName: rest.artistName });

@@ -15,7 +15,7 @@
  * wordmark asset, so its glyph keeps a typeset name beside it — that is its
  * wordmark stand-in, not a caption. Each brand is therefore still named exactly
  * ONCE, which is why the caption above is the neutral "A joint product" and
- * must never grow a company name back into it. Fleet rules: infra/docs/BRAND.md.
+ * must never grow a company name back into it.
  *
  * `order` sets which partner leads — the only thing that changes:
  *   "ew" -> Ebenworks first  (Ebenworks leads — e.g. Tzohar, Izwi)

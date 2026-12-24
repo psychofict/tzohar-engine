@@ -1,5 +1,5 @@
 /**
- * The mail a site sends to its visitors (customer email design, approved by Eben on 20 Oct 2026):
+ * The mail a site sends to its visitors (customer email design of 20 Oct 2026):
  * the contact acknowledgement, the newsletter welcome and the Inner Circle welcome.
  *
  * A site on its own mail domain sends in its own name: the tenant edition of the Record in the
@@ -69,7 +69,7 @@ async function main() {
   check("the client's name heads the text", c.text.startsWith("KOPJE LIGHT CERAMICS\n"), c.text.split("\n")[0]);
   check("the footer block names Tzohar Sites once", (c.text.match(/Tzohar Sites/g) ?? []).length === 1 && c.html.includes("The Kopje Light Ceramics website is built with Tzohar Sites"));
   check("no Ebenworks wordmark or strip", !/EBEN<\/span>WORKS|ebenworks-email-strip/.test(c.html));
-  // SO-39: the Ebenworks product stamp, once, inside the footer block and in the text part.
+  // The Ebenworks product stamp, once, inside the footer block and in the text part.
   check("the Ebenworks product stamp once, in the footer block", count(c.html, STAMP) === 1
     && c.html.indexOf(STAMP) > c.html.indexOf("Get a site like this")
     && c.text.includes("An Ebenworks product: https://ebenworks.co")
@@ -92,7 +92,7 @@ async function main() {
       m.html.includes("mailto:hello@kopje-light.example?subject=Unsubscribe") && m.text.includes("Unsubscribe: mailto:hello@kopje-light.example")
         && m.headers["List-Unsubscribe"] === "<mailto:hello@kopje-light.example?subject=Unsubscribe>");
     // The site keeps no list (the owner removes an address by hand), so it must never promise RFC 8058
-    // one-click removal: that header tells a mail client the reader is off the list at once (EBE-9006).
+    // one-click removal: that header tells a mail client the reader is off the list at once.
     check(`${label}: no one-click unsubscribe promise`, !("List-Unsubscribe-Post" in m.headers) && !/https?:/i.test(m.headers["List-Unsubscribe"] ?? ""));
     check(`${label}: the Tzohar Sites footer block`, m.html.includes("is built with Tzohar Sites.") && count(m.html, STAMP) === 1);
   }
@@ -120,7 +120,7 @@ async function main() {
   check("acknowledgement From", ack.from === expected.from, String(ack.from));
   check("acknowledgement reply-to", JSON.stringify(ack.reply_to) === JSON.stringify(expected.replyTo), JSON.stringify(ack.reply_to));
   // The stamp and logo are linked from the mail picture host, so the route sends the HTML as built and
-  // no attachments (EBE-9568, scripts/mail-inline-images.test.ts).
+  // no attachments (scripts/mail-inline-images.test.ts).
   check("acknowledgement HTML and text", ack.html === expected.html && ack.text === expected.text);
   check("acknowledgement carries no attachments", ack.attachments === undefined, JSON.stringify(ack.attachments));
 

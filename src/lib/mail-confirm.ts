@@ -1,6 +1,6 @@
 /**
  * The confirm link a newsletter or Inner Circle sign-up gets before any welcome or list add
- * (double opt-in, security review TZS-4, EBE-6326).
+ * (double opt-in, security review).
  *
  * The site keeps no list of its own, so the link carries the sign-up itself: the address, the
  * form and (for the Inner Circle) the phone and city the visitor gave, sealed with AES-256-GCM.

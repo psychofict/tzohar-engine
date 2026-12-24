@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { site } from "@/config/site";
 
 /**
- * What a CRM route answers when a save fails (security review TZS-12).
+ * What a CRM route answers when a save fails (security review).
  *
  * Two kinds of failure are the editor's to fix and are told plainly: their own edit
  * breaking the content rules (`CrmContentError`, from `checkEdit`), and the CRM being

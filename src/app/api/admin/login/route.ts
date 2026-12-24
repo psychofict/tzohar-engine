@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
   const refused = refuseCrmRequest(req, { body: "form", session: false, form: true });
   if (refused) return refused;
 
-  // Read under a byte cap as the body arrives (TZ-4 follow-up): a sign-in form is a few hundred bytes.
+  // Read under a byte cap as the body arrives: a sign-in form is a few hundred bytes.
   let form: FormData;
   try {
     form = await readFormCapped(req, BODY_CAPS.adminLogin);

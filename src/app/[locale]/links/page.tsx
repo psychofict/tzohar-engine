@@ -17,7 +17,7 @@ function socialUrl(icons: string[], names: string[]): string | undefined {
  * The latest release's listening link, from the site's own content only: the release the
  * home page features (home.json), when the site runs its module, as the home page checks.
  * The page used to hard-code the reference build's artist here, so every site with the
- * links module sent its visitors to somebody else (EBE-7032). releases.json is not read:
+ * links module sent its visitors to somebody else. releases.json is not read:
  * this is a client page, and the whole discography would ship to the browser for one link.
  */
 function latestReleaseUrl(): string | undefined {

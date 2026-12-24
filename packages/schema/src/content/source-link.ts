@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * The link a client already has: an Instagram handle or a link-in-bio page (EBE-7090).
+ * The link a client already has: an Instagram handle or a link-in-bio page.
  *
  * Most people who ask for a site have no site; they have Instagram and a Linktree, Beacons or
  * similar page. Studio starts a new site's brief from that address, so it is the first field of

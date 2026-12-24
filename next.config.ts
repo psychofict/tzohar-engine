@@ -23,7 +23,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 //     policy is made to enforce. The enforced one is the control that lets Studio frame the
 //     site, and it is unchanged.
 //   - No upgrade-insecure-requests: browsers ignore it in a report-only policy and log a warning.
-//   - report-uri /api/csp-report (EBE-515, 11 Oct 2026): until then the policy reported to
+//   - report-uri /api/csp-report (11 Oct 2026): until then the policy reported to
 //     nobody. Each report becomes one "[csp]" line in the site's function log.
 // To enforce: read the "[csp]" lines, fix what they report, then merge this value into
 // Content-Security-Policy.

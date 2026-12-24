@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
 
   const res = NextResponse.redirect(new URL("/admin/login", req.url), 303);
   res.cookies.set(CRM_COOKIE, "", { ...CRM_COOKIE_OPTIONS, maxAge: 0 });
-  // The cookie engines before TZS-5 set, so an upgraded site leaves none behind.
+  // The cookie older engines set, so an upgraded site leaves none behind.
   res.cookies.set(LEGACY_CRM_COOKIE, "", { httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: 0 });
   return res;
 }

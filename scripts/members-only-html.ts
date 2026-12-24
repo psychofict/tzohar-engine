@@ -1,6 +1,6 @@
 /**
  * Over HTTP, against a running build: does a visitor's copy of /vault and /gallery, the HTML
- * and every script it loads, hold members-only content? (security review TZS-2, EBE-6325)
+ * and every script it loads, hold members-only content? (security review)
  *
  *   npx --yes tsx scripts/members-only-html.ts http://localhost:3061            # signed out: must hold none
  *   npx --yes tsx scripts/members-only-html.ts http://localhost:3061 --member "ebenworks-session=..."

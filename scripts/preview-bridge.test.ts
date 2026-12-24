@@ -1,5 +1,5 @@
 /**
- * The live-preview bridge takes a draft only from Studio framing the page (TZS-7, EBE-6334).
+ * The live-preview bridge takes a draft only from Studio framing the page.
  * Made-up site and draft; the window, its parent and the posting pages are stand-ins.
  *
  * Run: npx --yes tsx scripts/preview-bridge.test.ts

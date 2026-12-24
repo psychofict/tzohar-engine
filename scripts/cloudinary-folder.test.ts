@@ -1,5 +1,5 @@
 /**
- * The client CRM's Cloudinary folder is set, never guessed (EBE-6352, from the TZS-6 review).
+ * The client CRM's Cloudinary folder is set, never guessed (from a security review).
  *
  * Before this, a site with the Cloudinary keys but no CLOUDINARY_FOLDER uploaded into
  * tzohar-sites/<display name slugified>/crm, so two sites whose names slugify alike ("Kopje

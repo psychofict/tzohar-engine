@@ -2,8 +2,8 @@ import type { DropType, VaultDrop } from "@/data/vault";
 import { cloudinaryKeys, privateFileUrl, type CloudinaryKeys } from "@/lib/cloudinary";
 
 /**
- * What one vault drop may show the visitor, decided on the server (security review TZS-2,
- * EBE-6325). A locked drop carries a position id, its type, date and tier and nothing else: no title,
+ * What one vault drop may show the visitor, decided on the server (security review).
+ * A locked drop carries a position id, its type, date and tier and nothing else: no title,
  * description, button or link reaches a non-member's HTML or the page's scripts.
  */
 export type VisibleDrop =

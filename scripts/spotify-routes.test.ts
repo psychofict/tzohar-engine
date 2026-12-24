@@ -1,5 +1,5 @@
 /**
- * The Spotify routes are not a free Spotify proxy (security review TZS-11, EBE-6328).
+ * The Spotify routes are not a free Spotify proxy (security review).
  *
  * Before the fix /api/spotify-artist/[id] made four Spotify calls for any artist id a caller named,
  * and /api/spotify-albums up to fifty, with no limit, and their in-memory caches grew without a

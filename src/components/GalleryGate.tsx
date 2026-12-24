@@ -15,7 +15,7 @@ export interface GatePreview {
 }
 
 /**
- * The gallery's members-only gate (security review TZS-2, EBE-6325). It receives the number of
+ * The gallery's members-only gate (security review). It receives the number of
  * photos and, for the teaser, each tile's size and its generated blur placeholder (a few dozen
  * pixels); no photo's address or caption reaches a non-member's page.
  */

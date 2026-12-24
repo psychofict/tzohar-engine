@@ -34,7 +34,7 @@ import { fontVarStyle } from "./font-vars";
 export const PREVIEW_PARAM = "tzohar-preview";
 
 /**
- * The only window allowed to drive the preview (TZS-7): Studio, framing this page. A page that
+ * The only window allowed to drive the preview: Studio, framing this page. A page that
  * opens the site in a window of its own keeps a handle to it, and before this check could post
  * its own draft into it and show invented text under the client's real address. Development may
  * add the local Studio's origin through NEXT_PUBLIC_TZOHAR_STUDIO_DEV_ORIGIN, which a production
@@ -186,7 +186,7 @@ export function installPreviewBridge(): void {
   active = true;
 
   window.addEventListener("message", (ev: MessageEvent) => {
-    // Only Studio, framing this page, drives the preview (TZS-7).
+    // Only Studio, framing this page, drives the preview.
     if (!fromStudio(ev)) return;
     const data = ev.data as { type?: string; [k: string]: unknown } | null;
     if (!data || typeof data.type !== "string" || !data.type.startsWith("tzohar:")) return;
@@ -221,7 +221,7 @@ export function installPreviewBridge(): void {
   // Tell Studio the real site is live. Studio waits for this and falls back to
   // its sketch renderer if it never arrives (site not deployed yet, or the host
   // refuses to be framed) rather than showing an empty rectangle.
-  // Addressed to Studio's origin only, so no other framing page learns the address (TZS-7).
+  // Addressed to Studio's origin only, so no other framing page learns the address.
   const announce = () => {
     for (const origin of studioOrigins()) {
       try {

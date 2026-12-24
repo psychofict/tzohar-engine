@@ -1,5 +1,5 @@
 /**
- * Newsletter and Inner Circle sign-ups, in two steps (double opt-in, TZS-4, EBE-6326).
+ * Newsletter and Inner Circle sign-ups, in two steps (double opt-in).
  *
  * The form's request sends one mail only: "confirm your address", to the typed address, within the
  * caller's, the recipient's and the site's limits (src/lib/mail-guard.ts). Nothing else happens
@@ -121,7 +121,7 @@ export async function completeSignup(s: Signup): Promise<"done" | "busy" | "fail
   }
 
   // Inner Circle: the confirmed address joins the audience RESEND_AUDIENCE_ID names, when one is set
-  // (Resend's contacts call; the company's useSend front answers send, batch and read only, so there
+  // (Resend's contacts call; the mail service answers send, batch and read only, so there
   // the call fails and is logged below).
   if (s.kind === "superfan" && process.env.RESEND_AUDIENCE_ID) {
     try {

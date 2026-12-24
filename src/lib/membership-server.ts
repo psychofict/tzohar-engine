@@ -8,7 +8,7 @@ import { membership as cfg } from "@/config/membership";
 // `useMembership()` (src/lib/membership.ts) runs in the visitor's browser, so anything a page
 // hides on its say-so has already been sent to that browser. Until engine 2.8.11 the vault and
 // gallery did exactly that: every insider drop and every gated photo shipped in the page and
-// was only blurred (security review TZS-2, EBE-6325). A members-only page now asks this module
+// was only blurred (security review). A members-only page now asks this module
 // while it renders and sends a non-member nothing the free tier does not show.
 //
 // It forwards the visitor's hub session cookie, and nothing else of this site's cookies, to the
@@ -20,9 +20,9 @@ import { membership as cfg } from "@/config/membership";
 // Fails CLOSED: no provider, no hub address, no product key, no session cookie, a slow or
 // failed hub, an unreadable answer, or a FREE plan all read as not a member.
 //
-// The server key (EBE-6346, the hub's EBE-6342). Every call from here comes from this server's one
+// The server key. Every call from here comes from this server's one
 // address, and the hub limits session-info per address. When the server-only variable
-// HUB_SESSION_INFO_KEY holds the key ew-platform made for this site's hub product, it goes to the
+// HUB_SESSION_INFO_KEY holds the key made for this site's hub product, it goes to the
 // hub in X-Ebenworks-Session-Key and the call counts against the product's allowance instead. The
 // key never stands in for the visitor: without the hub cookie the answer is still signed out. It
 // is never a NEXT_PUBLIC_ variable, never logged, and goes only to the hub address below, over
@@ -86,8 +86,7 @@ export function memberFromSessionInfo(body: unknown): ServerMembership {
  */
 const CACHE_MS = 60_000;
 /*
- * When the hub cannot be reached (an error, a 429, a timeout), FLEET.md "Identity, billing and
- * the hub" says to treat the subscription as active for a short time. Here that applies only to
+ * When the hub cannot be reached (an error, a 429, a timeout), the rule is to treat the subscription as active for a short time. Here that applies only to
  * a session the hub called a member in the last ten minutes; anyone else stays locked out, and a
  * definite "not a member" from the hub always wins.
  */

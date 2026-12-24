@@ -1,5 +1,5 @@
 /**
- * Limits on the mail a public form makes a site send (security review TZS-4, EBE-6326).
+ * Limits on the mail a public form makes a site send (security review).
  *
  * The contact, newsletter and Inner Circle forms each send a message to the address the visitor
  * typed, from the site's own sender, and a site on an ebenworks.co address sends as Tzohar Sites.

@@ -111,7 +111,7 @@ export function reportClientIp(headers: Headers): string {
 /**
  * The body as text, or "" once more than MAX_REPORT_BYTES arrive: the bytes are counted as they
  * come and the stream is cancelled at the cap, so a body sent in chunks with no declared length is
- * never held whole (TZ-4).
+ * never held whole.
  */
 export async function readReportText(req: Request): Promise<string> {
   const declared = Number(req.headers.get("content-length") ?? "");
@@ -153,7 +153,7 @@ export function createCspReportHandler(log: (line: string) => void = console.war
   return async function handle(req: Request): Promise<Response> {
     const noContent = () => new Response(null, { status: 204 });
     if (isLimited(reportClientIp(req.headers))) return noContent();
-    // Read under the cap, declared length or not (TZ-4): an anonymous chunked body stops at 16 KB.
+    // Read under the cap, declared length or not: an anonymous chunked body stops at 16 KB.
     const text = await readReportText(req);
     if (!text) return noContent();
     let body: unknown;

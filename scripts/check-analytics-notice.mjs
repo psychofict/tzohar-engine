@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Fails the build when the privacy notice and the analytics a site loads could differ
- * (EBE-7044, decision EBE-7056). Runs in `prebuild`.
+ * Fails the build when the privacy notice and the analytics a site loads could differ.
+ * Runs in `prebuild`.
  *
  * src/lib/analytics.ts decides the set; src/components/Analytics.tsx loads it and the privacy
  * notice names it. This check makes sure nothing goes around that one list:
@@ -101,7 +101,7 @@ if (helper && loader) {
 }
 
 if (problems.length) {
-  console.error("✗ The privacy notice could name other analytics than the site loads (EBE-7044):");
+  console.error("✗ The privacy notice could name other analytics than the site loads:");
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }

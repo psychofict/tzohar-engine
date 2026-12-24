@@ -247,7 +247,7 @@ html {
 /* The shared accepted-methods strip (components/payments, generated from the hub's kit)
    looks for --muted and --border, which this site names --color-ink-* and --color-line.
    Unmapped, the dark theme drew the strip's caption in the kit's light-theme grey, 3.7:1
-   on the dark page, and its gateway rule in near-white (EBE-7570). The kit reads --ewpay-*
+   on the dark page, and its gateway rule in near-white. The kit reads --ewpay-*
    first; set here on html, beside the .dark class, so each theme gets its own, and again
    on the inverted bands, which re-scope the --color-* tokens below html. The caption takes
    ink-2: ink-3 is 3.8:1 on the white page. The marks keep the kit's white chip. */

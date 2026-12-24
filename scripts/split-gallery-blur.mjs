@@ -1,6 +1,6 @@
 /**
- * Keep the gallery's photos out of the blur map the browser gets (security review TZS-2,
- * EBE-6325, second review). `src/data/image-blur.json` is imported by client components
+ * Keep the gallery's photos out of the blur map the browser gets (security review,
+ * second pass). `src/data/image-blur.json` is imported by client components
  * across the site, so every path in it ships in the site's scripts. A photo that appears only
  * in the members-only gallery moves to `src/data/gallery-blur.json`, which only the gallery's
  * server page reads (src/data/gallery-blur.ts). A gallery photo any other file under src/

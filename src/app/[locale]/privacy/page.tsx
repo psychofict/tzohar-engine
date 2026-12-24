@@ -32,7 +32,7 @@ const H2 = "type-display text-ink text-[calc(1.25rem*var(--display-scale))] lead
  */
 export default function PrivacyPage() {
   const membership = hasModule("membership");
-  // Exactly the analytics this site loads (src/lib/analytics.ts, decision EBE-7056).
+  // Exactly the analytics this site loads (src/lib/analytics.ts).
   const analytics = analyticsTools();
   const signups = takesNewsletter || takesFreeSignups;
   const signupName =

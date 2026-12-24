@@ -39,7 +39,7 @@ async function getAccessToken(): Promise<string | null> {
 }
 
 // `run.failed` is set when a search failed for a moment (429 or 5xx): that answer is then not
-// cached (TZS-11).
+// cached.
 async function searchArtist(token: string, name: string, run: { failed: boolean }): Promise<SpotifyArtistResult> {
   const res = await fetch(
     `https://api.spotify.com/v1/search?q=${encodeURIComponent(name)}&type=artist&limit=3`,
@@ -92,7 +92,7 @@ export async function GET(request: Request) {
     });
   }
 
-  // A cold cache searches Spotify once per roster artist: counted per caller (TZS-11), and not
+  // A cold cache searches Spotify once per roster artist: counted per caller, and not
   // while Spotify is limiting the site's app.
   if (spotifyResting()) return NextResponse.json({ error: "Temporarily unavailable." }, { status: 503, headers: { "retry-after": "60" } });
   const allowed = await allowSpotifyCall(request);

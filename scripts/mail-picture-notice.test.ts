@@ -1,6 +1,6 @@
 /**
- * The engine's privacy notice says what the mail picture host logs (EBE-10593, from EBE-10567 and the CAO's
- * decision EBE-10558): block B, word for word, in "What this site collects". The prose never names the provider.
+ * The engine's privacy notice says what the mail picture host logs: block B, word for word, in
+ * "What this site collects". The prose never names the provider.
  * Reads one page only, so it runs in every client repo and the public mirror.
  * Run: npx --yes tsx scripts/mail-picture-notice.test.ts
  */

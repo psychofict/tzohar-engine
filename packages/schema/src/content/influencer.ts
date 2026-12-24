@@ -35,7 +35,7 @@ export const instagramPostSchema = z.object({
 /**
  * The audience figures in the influence page's stats bar, written as the site shows them
  * ("200K+"). They lived in `macro-influencer/page.tsx` as the reference build's own numbers,
- * so every site with the module on showed them as its own (EBE-7131). An empty value hides
+ * so every site with the module on showed them as its own. An empty value hides
  * its stat; the labels stay in `messages` (`followersStat`, `socialViews`, `brandPartners`).
  */
 /** A figure typed into the JSON by hand as a number (50) is shown as written ("50"); null hides it. */

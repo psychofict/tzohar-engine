@@ -1,6 +1,6 @@
 /**
  * Visitor mail links its pictures from the mail picture host and carries none inside the message
- * (EBE-9568, Eben 5 Nov 2026). The Gmail iPhone app never fetched a nameless inline picture and lists
+ * (5 Nov 2026). The Gmail iPhone app never fetched a nameless inline picture and lists
  * a named one as an attachment, so the contact acknowledgement, the sign-up confirm mails and the
  * newsletter and Inner Circle welcomes send no attachments: the Ebenworks product stamp and the Tzohar Sites logo
  * are https pictures on the host (mailPictureUrl in blocks.generated.ts), each with a pixel width and
@@ -63,7 +63,7 @@ function checkLinked(label: string, mail: Record<string, unknown> | undefined) {
     const name = src === STAMP ? "Ebenworks product stamp" : src === LOGO ? "logo" : String(src);
     check(`${label}: ${name} has a pixel width and height`, w > 0 && h > 0, tag);
     // Gmail draws a linked picture that does not load as a box about as tall as it is wide when its CSS
-    // height is auto (EBE-4879), so a CSS height, where there is one, is the attribute's in pixels.
+    // height is auto, so a CSS height, where there is one, is the attribute's in pixels.
     const cssH = style.match(/(?:^|;)\s*height:\s*([^;]+)/)?.[1]?.trim();
     check(`${label}: ${name} keeps its pixel height in the style too`, cssH === undefined || cssH === `${h}px`, style);
     check(`${label}: ${name} has a font size and a colour for a held-back picture`,
@@ -88,7 +88,7 @@ async function main() {
   await contact(post("/api/contact", { type: "general", name: "Tendai Moyo", email: "visitor@example.invalid", message: "hello" }, "203.0.113.40"));
   checkLinked("acknowledgement", sent.find((m) => String(m.to) === "visitor@example.invalid"));
 
-  // A sign-up sends a confirm mail first; the welcome follows its button (TZS-4, EBE-6326).
+  // A sign-up sends a confirm mail first; the welcome follows its button.
   const confirmLink = (mail: Record<string, unknown> | undefined) =>
     new URL(String(mail?.text ?? "").match(/https?:\/\/\S+\/api\/newsletter\/confirm\?t=[A-Za-z0-9_-]+/)?.[0] ?? "https://x.invalid/");
   const pressConfirm = (link: URL, ip: string) =>
@@ -126,7 +126,7 @@ async function main() {
 
   console.log("an old caller of carryInline (only while the stand-in file exists)");
   if (existsSync(new URL("../src/lib/email/inline.ts", import.meta.url))) {
-    // A variable specifier, so the type check passes once the file is deleted (EBE-9591).
+    // A variable specifier, so the type check passes once the file is deleted.
     const standIn: string = "../src/lib/email/inline";
     const { carryInline } = (await import(standIn)) as {
       carryInline: (html: string) => { html: string; attachments: unknown[] };

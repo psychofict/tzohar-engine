@@ -66,7 +66,7 @@ const compactCategoryNames = new Set(["Tech", "Lifestyle", "Fashion", "Beauty & 
 const fullWidthCategories = sortedCategories.filter((c) => !compactCategoryNames.has(c));
 const compactCategories = sortedCategories.filter((c) => compactCategoryNames.has(c));
 
-// Stats bar: the audience figures come from the site's own influencer.json (EBE-7131); a stat
+// Stats bar: the audience figures come from the site's own influencer.json; a stat
 // without a value is left out, and the bar goes when none is left.
 const stats = [
   { value: influencerStats.followers, labelKey: "followersStat", icon: Users },

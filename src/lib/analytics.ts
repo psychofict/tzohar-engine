@@ -1,5 +1,5 @@
 /**
- * The analytics a site loads, decided in one place (EBE-7044, decision EBE-7056).
+ * The analytics a site loads, decided in one place.
  *
  * src/components/Analytics.tsx loads exactly these tools and the privacy notice
  * (src/app/[locale]/privacy/page.tsx) names exactly these, so the notice can never list a
