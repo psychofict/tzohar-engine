@@ -29,7 +29,7 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 // Content-Security-Policy.
 // Studio frames the site for its live preview. A local Studio may be added in development only
 // (NEXT_PUBLIC_TZOHAR_STUDIO_DEV_ORIGIN, an http(s) origin; src/lib/preview-store.ts accepts its
-// messages under the same rule, TZS-7). Only `next dev` (PHASE_DEVELOPMENT_SERVER) adds it: any
+// messages under the same rule). Only `next dev` (PHASE_DEVELOPMENT_SERVER) adds it: any
 // build, whatever NODE_ENV says, lists Studio alone.
 /** The dev setting as a browser writes an origin (lowercase, no path, no default port), or "". */
 function devStudioOrigin(): string {

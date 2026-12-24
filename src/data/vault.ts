@@ -12,7 +12,7 @@
 // never its title, description, link or file. A paid file belongs in `file`, a
 // PRIVATE Cloudinary asset, never in `href` or public/: members get a signed
 // link that stops working after ten minutes. Keep paid files on the site's own Cloudinary
-// account, never the shared Ebenworks one (FLEET.md): each opening of a download link costs
+// account, never the shared Ebenworks one: each opening of a download link costs
 // twice the file's size in that account's credits.
 
 export type DropType = "unreleased" | "presale" | "bts" | "download" | "event";
