@@ -615,7 +615,7 @@ ${SHELL_STYLE}
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
- * THE RECORD — customer mail, approved by Eben on 20 Oct 2026.
+ * THE RECORD — customer mail, approved on 20 Oct 2026.
  *
  * Account, security and billing mail from Ebenworks, and every product's own
  * service mail (welcome, support, notices), each product in its own edition.
