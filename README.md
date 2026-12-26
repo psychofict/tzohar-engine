@@ -1,16 +1,25 @@
 # Tzohar Sites
 
-A framework for personal and academic websites — for researchers, public figures,
-and independent professionals who need to be findable and credible on the open web.
+**The world's best websites, built for you.** Your window to the world.
+
+**Tzohar Sites designs and builds websites for independent musicians, other artists and creators, professionals and researchers, and businesses and organisations.**
+
+Tzohar Sites plans, designs and launches your website. We build pages for your work, from music, tours and galleries to research, news and contact details. Tzohar Studio is for building and previewing sites before launch, and Standard, Creator and Bespoke sites have their own editor at /admin for changes to words, photos and pages after launch. Bespoke sites can include up to five languages. You own the domain, content and code. Your site is hosted in your own account, and optional care covers updates, security, small edits and hosting support. If you need something beyond these options, we can give you a quote for a custom build. Tzohar (צוֹהַר) is the window of light in Noah's ark. An Ebenworks product.
+
+We build for musicians, producers, DJs, labels and managers, as well as visual artists, authors, creators, professionals and researchers. Businesses, clubs, foundations, associations and cities can also have a site designed around their work.
+
+This repository is the public copy of the engine behind Tzohar Sites, under Apache-2.0.
+Tzohar Sites also builds custom sites outside the engine.
 
 Pages are composed from **typed section blocks** rather than filled into templates,
-so a site is data you own rather than a layout you rent. Built with Next.js 16,
+so a site is data you own. Built with Next.js 16,
 React 19, TypeScript and Tailwind v4.
 
 ```bash
 npm install
 npm run dev            # http://localhost:3000
-npm run build          # type-checks, lints and builds
+npm run build          # type-checks and builds
+npm run lint           # eslint, run separately
 ```
 
 This repository is a working starter: it builds as-is, with no content. Put your
@@ -19,9 +28,9 @@ your copy in `messages/en.json`.
 
 ## What it does
 
-**Composed pages.** Twenty section types — hero, statement, pillars, stats, card
+**Composed pages.** Twenty section types (hero, statement, pillars, stats, card
 grid, gallery, video, timeline, master–detail, journey map, portfolio builder, post
-list, people, table, tabs, quote, CTA and more — declared as an ordered list in
+list, people, table, tabs, quote, CTA and more) are declared as an ordered list in
 `src/data/pages.json`. Every block carries a **tone** (`base · muted · deep ·
 invert`), so a light site can still cut to a dark editorial band without a second
 design.
@@ -36,18 +45,20 @@ library.
 and correct `hreflang`; schema.org structured data; Open Graph and Twitter cards;
 canonical URLs; image optimisation with blurred placeholders; light and dark
 themes with configurable accent, paper, type scale, radius and motion; contact and
-newsletter handling; an optional membership seam (your own Stripe, an SSO hub, or
-none).
+newsletter handling; and an optional membership seam with two settings in
+`src/config/membership.ts`: `none` (the starter's setting), or `hub`, where members
+sign in and pay through Ebenworks Accounts (billed through Paynow) under a product
+key that Ebenworks issues.
 
 **Modules.** Capabilities switch on in `site.modules`, and what is off is not
-merely hidden — the tooling can remove its files entirely, so an unused feature
+merely hidden: the tooling can remove its files entirely, so an unused feature
 does not slow a build or confuse a search engine.
 
 ## Layout
 
 ```
 src/app/            routes, layouts, API handlers
-src/components/     UI, including blocks/ — one renderer per section type
+src/components/     UI, including blocks/, with one renderer per section type
 src/lib/            helpers: modules guard, structured data, TeX, membership seam
 src/config/         site.values.json (yours) + the loaders that validate it
 src/data/           your content, as JSON, behind validating loaders
@@ -72,7 +83,7 @@ your own name.
 Tzohar Sites is built and maintained by
 [Ebenworks Systems (Private) Limited](https://ebenworks.co), which also runs it as
 [a service](https://tzohar-sites.ebenworks.co): we design, compose and operate sites on this engine for people who would
-rather not. That service is a separate, commercial product — the control plane that
+rather not. That service is a separate, commercial product: the control plane that
 onboards clients and ships engine releases into their repositories is not part of
 this repository and is not open source.
 
