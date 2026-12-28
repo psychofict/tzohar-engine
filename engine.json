@@ -1,13 +1,16 @@
 {
-  "version": "2.8.44",
-  "name": "Email picture notice",
-  "released": "2026-12-16",
+  "version": "2.8.45",
+  "name": "Clearer post addresses",
+  "released": "2026-12-28",
   "highlights": [
-    "The \"Pictures in our emails\" item in your site's privacy notice now says the log holds the user agent from a reader's mail app, the picture and the time, and the notice's \"Last updated\" line reads 16 December 2026. Nothing else on your pages changes and nothing is asked of you beyond accepting the update."
+    "New post addresses now use plain letters for accented letters and letters such as ß, ø and ł, and Roman letters for Korean. For example, “Crème Brûlée & Co.” gives creme-brulee-co instead of cr-me-br-l-e-co, and “서울 레코드” gives seoul-rekodeu instead of an empty address. Saved posts keep their addresses. Code notes have been tidied and shared email code updated; emails keep your site’s name and colours. Nothing else on your pages changes, and you only need to accept the update."
   ],
   "breaking": [],
   "addsModules": [],
   "previous": {
+    "2.8.44": [
+      "The \"Pictures in our emails\" item in your site's privacy notice now says the log holds the user agent from a reader's mail app, the picture and the time, and the notice's \"Last updated\" line reads 16 December 2026. Nothing else on your pages changes and nothing is asked of you beyond accepting the update."
+    ],
     "2.8.43": [
       "The packages your site is built with move past two published security advisories in semver, a small version-checking helper. Nothing on your pages changes and nothing is asked of you beyond accepting the update, so that your repository's security alerts close."
     ],

@@ -361,6 +361,9 @@ export const MODULE_PATH_OWNERS: Record<string, readonly string[]> = {
   "src/data/vault.ts": [
     "vault"
   ],
+  "src/lib/address-spelling.ts": [
+    "crm"
+  ],
   "src/lib/crm/media.ts": [
     "crm"
   ],

@@ -4,18 +4,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Post } from "@tzohar/schema";
+import { postAddress } from "@/lib/address-spelling";
 
 type Category = { key: string; label: string };
-
-/** Title → slug, matching the schema's `^[a-z0-9]+(-[a-z0-9]+)*$`. */
-function slugify(s: string) {
-  return s
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
-}
 
 const BODY_HELP = `Blank line between paragraphs.
 ## Subheading
@@ -47,7 +38,7 @@ export default function PostEditor({
     setDraft((d) => ({ ...d, [key]: value }));
 
   const onTitle = (title: string) => {
-    setDraft((d) => ({ ...d, title, ...(slugLocked ? {} : { slug: slugify(title) }) }));
+    setDraft((d) => ({ ...d, title, ...(slugLocked ? {} : { slug: postAddress(title) }) }));
   };
 
   async function send(action: "save" | "delete") {
@@ -134,7 +125,7 @@ export default function PostEditor({
                 value={draft.slug}
                 onChange={(e) => {
                   setSlugLocked(true);
-                  set("slug", slugify(e.target.value));
+                  set("slug", postAddress(e.target.value));
                 }}
               />
               <span className="crm-hint">
