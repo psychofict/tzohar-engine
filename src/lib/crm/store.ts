@@ -182,6 +182,11 @@ async function gh(pathname: string, init?: RequestInit) {
 async function ghGetFile(repoPath: string): Promise<{ content: string; encoding: string; sha: string }> {
   const { repo, branch } = ghConfig();
   const data = await gh(`/repos/${repo}/contents/${encodeURI(repoPath)}?ref=${encodeURIComponent(branch)}`);
+  // Above 1 MB the contents API answers an empty body with encoding "none"; the blob API holds the file (to 100 MB).
+  if (data.encoding === "none" && data.sha) {
+    const blob = await gh(`/repos/${repo}/git/blobs/${data.sha}`);
+    return { content: blob.content ?? "", encoding: blob.encoding ?? "base64", sha: data.sha };
+  }
   return { content: data.content ?? "", encoding: data.encoding ?? "base64", sha: data.sha };
 }
 

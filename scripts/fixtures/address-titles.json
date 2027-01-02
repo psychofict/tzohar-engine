@@ -1,5 +1,5 @@
 {
-  "about": "Titles and the address a new post gets from each. Spell the title with src/lib/address-spelling.json, then apply the post editor's own rule: apostrophes are dropped, every other run of characters outside a to z and 0 to 9 is one hyphen, and there is none at either end.",
+  "about": "Titles and the address a new post gets from each. Spell the title with packages/schema/src/address-spelling.json, then apply the post editor's own rule: apostrophes are dropped, every other run of characters outside a to z and 0 to 9 is one hyphen, and there is none at either end.",
   "titles": [
     { "title": "Kopje Lantern Records", "address": "kopje-lantern-records" },
     { "title": "Kopje's  Records!!", "address": "kopjes-records" },

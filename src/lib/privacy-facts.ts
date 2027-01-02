@@ -23,6 +23,9 @@ export const BUILDER = "Ebenworks Systems (Private) Limited";
 /** Who hosts the site's servers and pages. Every Tzohar Sites deployment runs on it. */
 export const HOST = "Vercel";
 
+/** The site runs in the client's own hosting account (`legal.hosting: "client"`), so we do not host it. */
+export const hostedByClient: boolean = site.legal?.hosting === "client";
+
 /** The person or business that runs the site: `legal.operator`, else `legalName`, else `name`. */
 export const operator: string = site.legal?.operator ?? site.legalName ?? site.name;
 

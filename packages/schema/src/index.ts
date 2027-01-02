@@ -25,3 +25,4 @@ export * from "./registry";
 export * from "./engine";
 export * from "./package-json";
 export * from "./module-paths";
+export * from "./upload-fit";

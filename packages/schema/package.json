@@ -9,6 +9,10 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
+    },
+    "./address-spelling": {
+      "types": "./src/address-spelling.ts",
+      "default": "./src/address-spelling.ts"
     }
   },
   "files": ["src"],

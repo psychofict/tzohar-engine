@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { fitForUpload, uploadAnswer } from "@tzohar/schema";
 
 export default function Uploader() {
   const router = useRouter();
@@ -16,10 +17,11 @@ export default function Uploader() {
     setResult(null);
     try {
       const body = new FormData();
-      body.set("file", file);
+      // A large photo is scaled down here: the server never sees a request over 4.5 MB.
+      body.set("file", await fitForUpload(file));
       const res = await fetch("/api/admin/upload", { method: "POST", body });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.error ?? "Upload failed.");
+      const json = await uploadAnswer<{ success?: boolean; error?: string; data?: { path: string; bytes: number } }>(res);
+      if (!json.success || !json.data) throw new Error(json.error ?? "Upload failed.");
       setResult({ path: json.data.path, bytes: json.data.bytes });
       router.refresh();
     } catch (e) {
@@ -35,7 +37,7 @@ export default function Uploader() {
       <h2>Add an image</h2>
       <p className="crm-hint" style={{ marginTop: 6 }}>
         Photographs are rotated upright, resized to 2400px on the long edge and re-encoded, so a straight-off-the-phone
-        file is safe to drop in.
+        file is safe to drop in. A GIF can be up to 4 MB.
       </p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginTop: 14 }}>

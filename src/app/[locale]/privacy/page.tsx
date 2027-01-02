@@ -15,6 +15,7 @@ import {
   offersThemeChoice,
   offersLanguageChoice,
   usesCloudinary,
+  hostedByClient,
 } from "@/lib/privacy-facts";
 
 // Single-language legal page (matches the hub's legal pages, which are English-only).
@@ -50,13 +51,23 @@ export default function PrivacyPage() {
         </h1>
         <p className="mt-2 text-sm text-ink-3">Last updated: 16 December 2026</p>
 
-        <div className="mt-8 flex flex-col gap-6 text-[15px] leading-relaxed text-ink-2 [&_h2]:mt-4 [&_a]:text-ocean-strong [&_a:hover]:underline [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5">
+        <div className="mt-8 flex flex-col gap-6 text-[15px] leading-relaxed text-ink-2 [&_h2]:mt-4 [&_a]:text-ocean-strong [&_a]:underline [&_a]:underline-offset-2 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5">
           <p>
             This notice covers the personal data that <strong>{SITE_HOST}</strong>, the {site.name} website,
             collects directly. The site is run by <strong>{operator}</strong>
-            {operatorCountry ? ` (${operatorCountry})` : ""}, who is responsible for that data. {BUILDER} builds
-            the site and hosts it for {operator} through Tzohar Sites, and handles the data only on{" "}
-            {operator}&rsquo;s instructions. In this notice, &ldquo;we&rdquo; means {operator}.
+            {operatorCountry ? ` (${operatorCountry})` : ""}, who is responsible for that data.{" "}
+            {hostedByClient ? (
+              <>
+                {BUILDER} built the site for {operator} through Tzohar Sites, and it runs in {operator}&rsquo;s own hosting
+                account. While {BUILDER} looks after the site under a care plan, it handles the data only on {operator}&rsquo;s instructions.
+              </>
+            ) : (
+              <>
+                {BUILDER} builds the site and hosts it for {operator} through Tzohar Sites, and handles the data only on{" "}
+                {operator}&rsquo;s instructions.
+              </>
+            )}{" "}
+            In this notice, &ldquo;we&rdquo; means {operator}.
             {membership && (
               <>
                 {" "}Your account, sign-in and billing data is handled by{" "}
@@ -128,7 +139,11 @@ export default function PrivacyPage() {
           <section>
             <h2 className={H2}>Who handles it for us</h2>
             <ul>
-              <li><strong>{BUILDER}</strong>: builds, hosts and maintains the site for {operator}.</li>
+              <li><strong>{BUILDER}</strong>:{" "}
+                {hostedByClient
+                  ? <>built the site, and looks after it while {operator} has a care plan.</>
+                  : <>builds, hosts and maintains the site for {operator}.</>}
+              </li>
               <li><strong>{HOST}</strong>: runs the servers that deliver the site&rsquo;s pages.</li>
               {sendsEmail && (
                 <li>

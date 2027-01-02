@@ -19,9 +19,10 @@ const url = (p: string) => new URL(`../${p}`, import.meta.url);
 const read = (p: string) => readFileSync(url(p), "utf8");
 
 const LIB = "src/lib/address-spelling.ts";
+const TABLE = "packages/schema/src/address-spelling.json";
 const EDITOR = "src/app/admin/(app)/posts/PostEditor.tsx";
 
-type Spelling = { spellAddress: (s: string) => string; postAddress: (s: string) => string };
+type Spelling = { spellAddress: (s: string) => string; postAddress: (s: string) => string; typedAddress: (s: string) => string };
 type Table = { letters: Record<string, string>; hangul: Record<"initials" | "vowels" | "finals" | "finalsBeforeVowel", string[]> };
 
 async function main() {
@@ -36,8 +37,8 @@ async function main() {
 
   // A plain string, so the type checker does not resolve it in a site without the CRM.
   const lib = "../src/lib/address-spelling";
-  const { spellAddress, postAddress } = (await import(lib)) as Spelling;
-  const table = JSON.parse(read("src/lib/address-spelling.json")) as Table;
+  const { spellAddress, postAddress, typedAddress } = (await import(lib)) as Spelling;
+  const table = JSON.parse(read(TABLE)) as Table;
   const { titles } = JSON.parse(read("scripts/fixtures/address-titles.json")) as { titles: { title: string; address: string }[] };
 
   console.log("the titles");
@@ -70,10 +71,19 @@ async function main() {
   for (let cp = 0xac00; cp <= 0xd7a3; cp++) if (!/^[a-z]+$/.test(spellAddress(String.fromCodePoint(cp)))) unspelled++;
   check("every Korean syllable has a spelling in a to z", unspelled === 0, `${unspelled} without one`);
 
+  console.log("typed key by key");
+  const typed = (keys: string) => [...keys].reduce((value, key) => typedAddress(value + key), "");
+  for (const [keys, address] of [["my-post", "my-post"], ["My Post", "my-post"], ["kopje's", "kopjes"], ["a--b", "a-b"], ["-lead", "lead"], ["Crème brûlée", "creme-brulee"]]) {
+    check(`"${keys}" typed stays "${address}"`, typed(keys) === address, `got "${typed(keys)}"`);
+  }
+  check("the hyphen just typed is still there", typed("my-") === "my-", `got "${typed("my-")}"`);
+  check("no hyphen is added past 80 characters", typed(`${"a".repeat(80)} `) === "a".repeat(80));
+
   console.log("the post editor");
   const editor = read(EDITOR);
   check("the address follows the title of a new post only", /useState\(!isNew\)/.test(editor) && /slugLocked \? \{\} : \{ slug: postAddress\(title\) \}/.test(editor));
-  check("a typed address is spelled the same way", editor.includes('set("slug", postAddress(e.target.value))'));
+  check("a typed address is spelled the same way", editor.includes('set("slug", typedAddress(e.target.value))'));
+  check("leaving the field drops a hyphen left at the end, and spells nothing again", editor.includes('onBlur={() => set("slug", draft.slug.replace(/-+$/, ""))}'));
   check("the editor has no rule of its own", !editor.includes("[^a-z0-9]"));
 }
 

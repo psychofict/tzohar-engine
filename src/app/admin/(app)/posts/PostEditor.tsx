@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { Post } from "@tzohar/schema";
-import { postAddress } from "@/lib/address-spelling";
+import { postAddress, typedAddress } from "@/lib/address-spelling";
 
 type Category = { key: string; label: string };
 
@@ -125,8 +125,9 @@ export default function PostEditor({
                 value={draft.slug}
                 onChange={(e) => {
                   setSlugLocked(true);
-                  set("slug", postAddress(e.target.value));
+                  set("slug", typedAddress(e.target.value));
                 }}
+                onBlur={() => set("slug", draft.slug.replace(/-+$/, ""))}
               />
               <span className="crm-hint">
                 {slugLocked

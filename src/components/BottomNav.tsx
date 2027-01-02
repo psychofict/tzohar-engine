@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { usePathname, Link } from "@/i18n/navigation";
 import { Home, Music, BrainCircuit, Globe2, Sparkles, Mail, FileText, type LucideIcon } from "lucide-react";
 import { hasModule, site, type SiteModule } from "@/config/site";
@@ -9,17 +10,20 @@ import { resolveIcon } from "@/lib/icons";
 interface NavItem {
   href: string;
   icon: LucideIcon;
-  label: string;
+  /** A composed page's own words (src/data/pages.json), shown as written. */
+  label?: string;
+  /** A core link's key in the `nav` messages, so the bar reads in the page's language, as the header does. */
+  labelKey?: "home" | "music" | "ai" | "influence" | "membership" | "contact";
   module?: SiteModule;
 }
 
 // Mobile quick-bar: core links + enabled pillars. Everything else lives in the
 // hamburger drawer. Filtered by the site's enabled modules.
 const moduleItems: NavItem[] = [
-  { href: "/music", icon: Music, label: "Music", module: "music" },
-  { href: "/ai", icon: BrainCircuit, label: "AI", module: "ai" },
-  { href: "/macro-influencer", icon: Globe2, label: "Influence", module: "influencer" },
-  { href: "/join", icon: Sparkles, label: "Members", module: "membership" },
+  { href: "/music", icon: Music, labelKey: "music", module: "music" },
+  { href: "/ai", icon: BrainCircuit, labelKey: "ai", module: "ai" },
+  { href: "/macro-influencer", icon: Globe2, labelKey: "influence", module: "influencer" },
+  { href: "/join", icon: Sparkles, labelKey: "membership", module: "membership" },
 ];
 
 /**
@@ -63,15 +67,16 @@ const pageItems: NavItem[] = hasModule("pages")
 const showHome = !(site.layout?.navHide ?? []).includes("home");
 
 const navItems: NavItem[] = [
-  ...(showHome ? [{ href: "/", icon: Home, label: "Home" }] : []),
+  ...(showHome ? [{ href: "/", icon: Home, labelKey: "home" as const }] : []),
   ...moduleItems.filter((i) => !i.module || hasModule(i.module)),
   ...pageItems,
 ]
   .slice(0, 4)
-  .concat([{ href: "/contact", icon: Mail, label: "Contact" }]);
+  .concat([{ href: "/contact", icon: Mail, labelKey: "contact" }]);
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const t = useTranslations("nav");
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -112,7 +117,9 @@ export default function BottomNav() {
                   and uppercase mono with letter-spacing made "BIOGRAPHY" wider
                   than its ~78px cell at 390px, so adjacent labels collided.
                 */}
-                <span className="w-full truncate px-0.5 text-center text-[10px] font-semibold">{item.label}</span>
+                <span className="w-full truncate px-0.5 text-center text-[10px] font-semibold">
+                  {item.labelKey ? t(item.labelKey) : item.label}
+                </span>
               </Link>
             </li>
           );

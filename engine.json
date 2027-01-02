@@ -1,13 +1,19 @@
 {
-  "version": "2.8.45",
-  "name": "Clearer post addresses",
-  "released": "2026-12-28",
+  "version": "2.8.47",
+  "name": "Security update",
+  "released": "2027-01-01",
   "highlights": [
-    "New post addresses now use plain letters for accented letters and letters such as ß, ø and ł, and Roman letters for Korean. For example, “Crème Brûlée & Co.” gives creme-brulee-co instead of cr-me-br-l-e-co, and “서울 레코드” gives seoul-rekodeu instead of an empty address. Saved posts keep their addresses. Code notes have been tidied and shared email code updated; emails keep your site’s name and colours. Nothing else on your pages changes, and you only need to accept the update."
+    "The js-yaml package, used when a site’s code is checked, moves to 4.3.3, which fixes the published security advisory GHSA-2xrw-5p2q-h55j, so that alert closes on your repository. Nothing on your pages changes, and you only need to accept the update."
   ],
   "breaking": [],
   "addsModules": [],
   "previous": {
+    "2.8.46": [
+      "Photo uploads over about 4.5 MB used to fail at /admin. The editor now shrinks photos over 4 MB in your browser before uploading. It refuses GIFs over 4 MB and asks for a smaller copy. It explains other refusals, opens page and post files over 1 MB, and keeps hyphens as you type post addresses. On phones, the bottom menu uses your site’s menu words in the page’s language, with “Membership” replacing “Members” on English pages with membership enabled. Privacy page links are underlined, and screen readers announce the contact page’s topic picker on phones. A new setting for sites in their owners’ hosting accounts lets the privacy notice say Ebenworks Systems built the site and it runs in the owner’s account, not that Ebenworks hosts it. Otherwise, the notice is unchanged. Accept the update; no settings need changing."
+    ],
+    "2.8.45": [
+      "New post addresses now use plain letters for accented letters and letters such as ß, ø and ł, and Roman letters for Korean. For example, “Crème Brûlée & Co.” gives creme-brulee-co instead of cr-me-br-l-e-co, and “서울 레코드” gives seoul-rekodeu instead of an empty address. Saved posts keep their addresses. Code notes have been tidied and shared email code updated; emails keep your site’s name and colours. Nothing else on your pages changes, and you only need to accept the update."
+    ],
     "2.8.44": [
       "The \"Pictures in our emails\" item in your site's privacy notice now says the log holds the user agent from a reader's mail app, the picture and the time, and the notice's \"Last updated\" line reads 16 December 2026. Nothing else on your pages changes and nothing is asked of you beyond accepting the update."
     ],

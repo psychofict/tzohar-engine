@@ -39,6 +39,14 @@ check("the page names no Ebenworks mailbox itself", !/[\w.+-]+@ebenworks\.co/.te
 
 console.log("who builds and hosts it");
 check("the builder is the registered company", BUILDER === "Ebenworks Systems (Private) Limited");
+check("a site can say it runs in the client's own account",
+  legalSchema.safeParse({ hosting: "client" }).success && !legalSchema.safeParse({ hosting: "elsewhere" }).success
+  && /site\.legal\?\.hosting === "client"/.test(facts));
+const intro = /\{hostedByClient \? \(\s*<>([\s\S]*?)<\/>/.exec(page)?.[1] ?? "";
+check("then the notice says so and never that we host it",
+  /runs in \{operator\}&rsquo;s own hosting/.test(intro) && !/hosts it/.test(intro), intro.trim());
+check("and the list of who handles the data says the same",
+  /\{hostedByClient\s*\? <>built the site, and looks after it while \{operator\} has a care plan\.<\/>/.test(page));
 check("the page says the builder builds and hosts the site for the operator", /\{BUILDER\} builds\s+the site and hosts it for \{operator\}/.test(page));
 check("the builder heads the list of who handles the data", /Who handles it for us<\/h2>\s*<ul>\s*<li><strong>\{BUILDER\}<\/strong>/.test(page));
 check("the short company form is gone", !/\(Pvt\) Ltd/.test(page));

@@ -404,6 +404,7 @@ export default function ContactPage() {
               >
                 {/* Mobile dropdown */}
                 <select
+                  aria-label={t("topic")}
                   className="sm:hidden w-full px-4 py-3 rounded-[var(--radius-card)] bg-surface border border-line text-ink text-sm font-medium focus:outline-none focus:border-ocean focus:ring-1 focus:ring-ocean"
                   value={activeTab}
                   onChange={(e) => { const v = e.target.value as TabType; setActiveTab(v); window.history.replaceState(null, "", `#${v}`); }}

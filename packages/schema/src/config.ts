@@ -256,7 +256,8 @@ export const crmSchema = z.object({
 /**
  * The site's operator: the client, not the studio that built it (24 Nov 2026). The privacy
  * notice at /privacy names this operator as the one responsible for visitors' data, and names
- * Ebenworks Systems (Private) Limited as the company that builds and hosts the site for them.
+ * Ebenworks Systems (Private) Limited as the company that builds and hosts the site for them,
+ * or, with `hosting: "client"`, as the company that built a site now in the client's own account.
  * Every field is optional so a site that sets none still gets a correct notice.
  */
 export const legalSchema = z.object({
@@ -266,6 +267,8 @@ export const legalSchema = z.object({
   country: z.string().trim().min(1).optional(),
   /** Where privacy requests go. Defaults to the site's contact `email`. */
   privacyEmail: z.email().optional(),
+  /** "client" for a site that runs in the client's own hosting account, so the notice never says we host it. */
+  hosting: z.enum(["client"]).optional(),
 });
 
 // ── Posts — where the post index lives ─────────────────────────────────────
